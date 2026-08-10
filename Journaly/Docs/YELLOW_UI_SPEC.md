@@ -425,9 +425,8 @@ Nama `Copy`, `Copy 2`, dan seterusnya tidak dipertahankan. Gunakan struktur beri
 05A — New Entry — Standard — Pristine
 05A — New Entry — Standard — Title Focused
 05A — New Entry — Standard — Body Focused
-05B — New Entry — Five Minutes — Ready
 05B — New Entry — Five Minutes — Writing
-05B — New Entry — Five Minutes — Completed
+05B — New Entry — Five Minutes — Save Failed
 05C — New Entry — One Sentence — Pristine
 05C — New Entry — One Sentence — Focused
 06 — Journal Detail — Read
@@ -496,12 +495,13 @@ Margin konten dasar mengikuti `20 pt`. Metadata berada dalam flow di atas editor
 ## 15. Screen 05B — New Entry — Five Minutes
 
 - Timer mendukung penulisan; tidak boleh menjadi focal point yang mengalahkan body selama keyboard aktif.
-- Ready state boleh memakai ring besar. Saat penulisan dimulai, gunakan ring/countdown compact pada area metadata agar body memperoleh ruang terbesar.
+- Memilih `5 Menit` langsung membuka editor dengan timer berjalan. Tidak ada ready state; gunakan ring/countdown compact pada area metadata sejak editor tampil agar body memperoleh ruang terbesar.
 - Perubahan ukuran timer tidak boleh menutupi teks atau menghasilkan layout jump yang membingungkan. Hormati Reduce Motion.
 - Label aksesibilitas mengumumkan sisa waktu secara bermakna dan tidak membacakan setiap detik secara mengganggu.
-- Saat mencapai `00:00`, timer berhenti dan menampilkan pesan tenang seperti `Waktu selesai — kamu tetap bisa menulis.`
-- Waktu habis tidak menyimpan, menutup, atau membuang tulisan secara otomatis.
-- State yang wajib direview kemudian: ready, running, background-resumed, completed, cancelled, keyboard visible, dan save failed.
+- Saat mencapai `00:00`, timer memicu save otomatis. Setelah save berhasil, editor langsung menutup dan kembali ke Journal List tanpa completed screen.
+- Jika deadline terlewati ketika aplikasi berada di background, hitung ulang saat aktif dan jalankan alur save yang sama.
+- Jika save gagal, jangan menutup editor atau membuang tulisan; pertahankan seluruh input dan tampilkan retry yang jelas.
+- State yang wajib direview kemudian: running, background-resumed, auto-saving, save-failed, cancelled, dan keyboard visible.
 
 ## 16. Screen 05C — New Entry — One Sentence
 
@@ -522,11 +522,11 @@ Margin konten dasar mengikuti `20 pt`. Metadata berada dalam flow di atas editor
 - Sediakan `Hapus Suasana` ketika entry sudah memiliki mood. Entry tanpa mood tetap valid.
 - Mood dibedakan oleh label + icon/emoji + warna. VoiceOver menyebut label, bukan warna saja.
 
-### 17.2 Taxonomy belum final
+### 17.2 Taxonomy domain disetujui; presentasi belum final
 
-Atlas of Emotions memakai lima keluarga/“continents”: enjoyment, sadness, anger, fear, dan disgust. Itu bukan klaim bahwa kelimanya adalah “lima emosi yang paling banyak dipilih”. Daftar user-facing, terjemahan Indonesia, icon/emoji, dan warna final masih keputusan JY-001/JY-400.
+Domain memakai enum `Emotion` dengan lima raw identifier stabil: `anger`, `fear`, `disgust`, `sadness`, dan `enjoyment`, mengikuti lima keluarga/“continents” Atlas of Emotions. Itu bukan klaim bahwa kelimanya adalah “lima emosi yang paling banyak dipilih”. UI tetap memakai istilah ramah `Pilih Suasana`; localized display label, icon/emoji, dan warna final dikerjakan pada JY-400.
 
-Draft untuk diuji, bukan token final: `Senang`, `Sedih`, `Marah`, `Takut`, dan `Jijik`, ditambah keadaan tanpa mood. Jangan mencatat hex final sebelum tiap pasangan foreground/background diuji contrast dan color-vision accessibility.
+Draft label Indonesia untuk diuji: `Marah`, `Takut`, `Jijik`, `Sedih`, dan `Senang`, ditambah keadaan tanpa emotion. `Hapus Suasana` mengembalikan nilai ke `nil`, bukan menjadi case keenam. Jangan mencatat hex final sebelum tiap pasangan foreground/background diuji contrast dan color-vision accessibility.
 
 ## 18. Screen 06 — Journal Detail
 

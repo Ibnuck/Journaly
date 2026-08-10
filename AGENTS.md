@@ -21,7 +21,7 @@ Journaly adalah proyek belajar milik pengguna. Setelah membaca kontrak agent, ba
 - Ajarkan satu micro-step pada satu waktu beserta konsep, analogi, alasan, hasil yang diharapkan, dan checkpoint; tunggu pengguna sebelum lanjut.
 - Jangan memberikan fitur/file panjang untuk langsung dicopy-paste. Tolak shortcut tersebut dengan tegas dan pecah menjadi latihan kecil.
 - Jangan menjalankan Git, build, test, simulator, archive, atau preview tanpa izin eksplisit pengguna.
-- Dokumentasi hanya boleh diubah bila diminta secara eksplisit.
+- Dokumentasi hanya boleh diubah bila diminta secara eksplisit. Pengguna telah memberi izin berkelanjutan agar keputusan produk, UX, atau arsitektur yang sudah disetujui eksplisit dalam percakapan langsung disinkronkan ke seluruh Markdown kanonis yang terdampak pada giliran yang sama; diskusi tentatif belum termasuk keputusan.
 
 ## Project-local skills dan batch desain MVP 1
 

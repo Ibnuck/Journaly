@@ -103,7 +103,7 @@ Journaly repository/
 │   │   ├── Domain/
 │   │   │   ├── JournalEntry.swift
 │   │   │   ├── EntryKind.swift
-│   │   │   ├── Mood.swift
+│   │   │   ├── Emotion.swift
 │   │   │   └── AppPreferences.swift
 │   │   ├── Persistence/
 │   │   │   ├── Models/
@@ -161,7 +161,7 @@ Papan `Unified/` adalah arah visual kanonis setelah harmonisasi, tetapi tetap bu
 - Hasil Search membuka Journal Detail yang sama dengan item dari Journal List.
 - Tombol ellipsis tidak digunakan pada Journal List fase kuning agar makna navigasi tidak ambigu.
 - Tombol ellipsis hanya boleh digunakan di Journal Detail untuk action milik satu entry, yaitu Edit dan Delete; tindakan destructive tetap meminta konfirmasi.
-- Editor Standard tidak mewajibkan judul, jumlah kata, atau mood. One Line memberi batas yang tenang, sedangkan Five Minute menampilkan waktu tanpa menyimpan atau menghapus tulisan secara otomatis ketika waktu habis.
+- Editor Standard tidak mewajibkan judul, jumlah kata, atau mood. One Line memberi batas yang tenang. Memilih Five Minute langsung memulai timer; deadline memicu save otomatis dan editor menutup hanya setelah save berhasil. Save failure mempertahankan seluruh tulisan dan menawarkan retry.
 - Kegagalan save harus mempertahankan seluruh tulisan di editor, menyatakan bahwa save belum berhasil, dan menawarkan retry. Keluar dari dirty editor memerlukan konfirmasi discard.
 
 ### Kebijakan asset dan resource
@@ -283,9 +283,10 @@ Aturan kualitas:
 
 ```text
 id: UUID
+title: String?
 body: String
 kind: EntryKind
-moodID: Mood.ID?
+emotion: Emotion?
 createdAt: Date
 updatedAt: Date
 timedSession: TimedSession?
@@ -297,9 +298,9 @@ timedSession: TimedSession?
 - `oneLine`
 - `timedFiveMinutes`
 
-`TimedSession` menyimpan waktu mulai dan, bila selesai, waktu selesai/durasi. Sisa waktu harus dihitung dari waktu absolut, bukan mengandalkan jumlah tick timer, sehingga tetap benar setelah background atau suspend.
+`TimedSession` menyimpan waktu mulai dan, bila sesi berakhir, waktu selesai/durasi. Sisa waktu harus dihitung dari waktu absolut, bukan mengandalkan jumlah tick timer, sehingga tetap benar setelah background atau suspend. Metadata sesi berakhir tidak menghasilkan completed screen. Feature model memicu save ketika deadline tercapai dan hanya menutup editor setelah repository mengonfirmasi save berhasil; kegagalan mempertahankan isi dan menyediakan retry.
 
-Judul tidak wajib. Daftar dapat menampilkan cuplikan isi dan tanggal. Bila kelak ditambahkan, judul harus opsional.
+Title bersifat opsional dan terpisah dari body. Daftar menampilkan title ketika tersedia; jika kosong, daftar memakai cuplikan body sebagai identitas isi tanpa mengubah teks asli pengguna.
 
 ### Persistence model
 
@@ -322,8 +323,8 @@ Mulai dengan schema version pertama walaupun model masih sederhana. Setiap perub
 - Gunakan native SwiftUI search presentation seperti `.searchable` selama memenuhi UX/accessibility yang disetujui.
 - Feature model memiliki presentation state yang eksplisit: query, filter tanggal, filter mood, riwayat, searching bila operasi async, results, no results, dan recoverable error.
 - `JournalRepository` menyediakan operasi search/filter berbasis tipe domain. Implementasi SwiftData menangani predicate/sort tanpa membocorkan model persistence ke View.
-- Text search mencocokkan body dan optional title bila title kelak tersedia. Normalisasi bersifat locale-aware, case-insensitive, dan diacritic-insensitive tanpa mengubah teks asli.
-- Filter tanggal membandingkan timestamp, bukan string tanggal yang sudah dilokalkan. Versi pertama memakai paling banyak satu filter mood aktif dengan stable mood ID, bukan display label.
+- Text search mencocokkan body dan optional title. Normalisasi bersifat locale-aware, case-insensitive, dan diacritic-insensitive tanpa mengubah teks asli.
+- Filter tanggal membandingkan timestamp, bukan string tanggal yang sudah dilokalkan. Versi pertama memakai paling banyak satu filter emotion aktif dengan raw identifier stabil, bukan localized display label.
 - Kombinasi dasar menggunakan logika jelas: text query **dan** filter tanggal **dan** filter mood aktif. Jangan membuat query-builder atau ekspresi AND/OR bebas pada scope kuning.
 - Empty query tanpa filter mengembalikan daftar normal. Sort hasil selalu terbaru lebih dulu dengan stable tie-breaker.
 - Riwayat hanya mencatat query non-empty yang benar-benar dikirim, bukan setiap keystroke. Storage kecil khusus history boleh dibuat saat JY-303 memerlukannya; jangan memasukkan history ke model `JournalEntry`.
@@ -461,7 +462,7 @@ Testing bukan phase yang hanya dikerjakan di akhir. Test yang relevan dibuat ber
 - Validasi standard entry.
 - One-line normalization/validation.
 - Timer menggunakan fake clock/time source.
-- Mood opsional.
+- Emotion opsional pada domain; UI menampilkannya sebagai mood/suasana.
 - Sorting dan date grouping.
 - Search normalization, kombinasi query/filter, history deduplication/order/clear, dan no-result state.
 - App preference defaults/mapping, relock interval expiry, enable/disable authentication transitions, dan default-mode behavior.

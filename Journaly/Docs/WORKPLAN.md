@@ -64,10 +64,10 @@ Tujuan: menghilangkan ambiguitas yang memengaruhi model data dan editor.
 
 Putuskan:
 
-- Entri memakai judul opsional atau hanya body/cuplikan.
+- Entri memiliki title opsional yang terpisah dari body; body tetap area menulis utama dan title kosong valid.
 - Definisi one-line: satu kalimat, satu newline, atau batas karakter tertentu.
 - Daftar awal mood dan apakah dapat memilih lebih dari satu.
-- Perilaku timer setelah lima menit: berhenti otomatis, memberi sinyal tetapi tetap boleh menulis, atau meminta pilihan.
+- Perilaku timer lima menit: memilih mode langsung memulai timer tanpa ready state; deadline memicu save otomatis dan editor menutup hanya setelah save berhasil, tanpa completed screen. Save failure mempertahankan tulisan dan menawarkan retry.
 - Perilaku draft/autosave.
 - Mode awal default `Tanyakan setiap kali`; Settings kelak dapat memilih Standard, Satu Baris, atau 5 Menit untuk create flow berikutnya.
 - Pilihan filter tanggal sederhana serta batas jumlah/retention riwayat pencarian lokal.
@@ -157,7 +157,7 @@ Tujuan: membentuk bahasa produk yang stabil dan testable.
 
 Implementasi:
 
-- Tambahkan `JournalEntry`, `EntryKind`, `Mood`, dan `TimedSession` sesuai keputusan JY-001.
+- Tambahkan `JournalEntry`, `EntryKind`, `Emotion`, dan `TimedSession` sesuai keputusan JY-001.
 - Gunakan stable IDs dan value types.
 - Tambahkan aturan validasi sebagai fungsi domain, bukan di View.
 
@@ -300,14 +300,14 @@ Tujuan: pengguna dapat memberi label emosi tanpa menjadikannya kewajiban.
 Implementasi:
 
 - Buat picker native yang mengikuti keputusan mood JY-001.
-- Mood memiliki stable ID dan localized display label.
+- `Emotion` memiliki raw identifier stabil `anger`, `fear`, `disgust`, `sadness`, dan `enjoyment`; UI menyediakan localized display label sebagai “suasana”.
 - Jangan memakai warna sebagai satu-satunya pembeda.
 - Pengguna dapat menambah, mengubah, atau menghapus mood dari entry.
 
 Acceptance criteria:
 
 - Entry tanpa mood tetap valid.
-- Mood tetap benar setelah relaunch.
+- Emotion yang dipilih tetap benar setelah relaunch.
 - VoiceOver menyebut nama mood, bukan hanya warna/icon.
 - Unit, integration, dan UI test mood opsional lulus.
 
@@ -340,7 +340,7 @@ Implementasi:
 
 - Inject time source/clock.
 - Hitung waktu tersisa dari start/deadline absolut.
-- Modelkan running, paused bila produk mengizinkan, completed, dan cancelled sesuai keputusan JY-001.
+- Modelkan sesi running serta metadata ended/cancelled yang diperlukan. Jangan menambahkan ready atau paused state; metadata sesi berakhir bukan completed screen.
 
 Acceptance criteria:
 
@@ -355,13 +355,16 @@ Tujuan: pengguna dapat menulis dengan sesi lima menit.
 Implementasi:
 
 - Gunakan visual timer yang dapat diakses.
+- Mulai timer segera setelah pengguna memilih mode lima menit; jangan tampilkan ready state.
 - Tangani app background/foreground dengan menghitung ulang deadline.
-- Isi tidak hilang ketika timer selesai atau app berpindah state.
-- Perilaku setelah waktu habis mengikuti keputusan JY-001.
+- Saat deadline tercapai, lakukan save otomatis dan tutup editor hanya setelah save berhasil; jangan tampilkan completed screen.
+- Jika save gagal, pertahankan seluruh isi di editor dan tawarkan retry. Isi juga tidak boleh hilang ketika app berpindah lifecycle state.
 
 Acceptance criteria:
 
 - Entry tersimpan sebagai `timedFiveMinutes`.
+- Deadline yang lewat saat background memicu penyelesaian/save ketika aplikasi aktif kembali.
+- Save failure tidak menutup editor atau membuang tulisan.
 - VoiceOver dapat mengetahui waktu tersisa tanpa pengumuman setiap detik yang mengganggu.
 - Reduce Motion dihormati.
 - Lifecycle test/manual test background → foreground berhasil.

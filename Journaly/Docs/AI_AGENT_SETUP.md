@@ -57,6 +57,7 @@ Jika pengguna secara eksplisit meminta subagent, pilihan dapat disesuaikan denga
 5. Gunakan pencarian terarah untuk menemukan bagian yang diperlukan.
 6. Berikan satu micro-step pembelajaran pada satu waktu.
 7. Ringkas hasil dan keputusan penting di dokumen canonical agar tidak perlu menggali percakapan lama.
+8. Setelah pengguna menyetujui perubahan keputusan secara eksplisit, cari kontradiksi dan sinkronkan seluruh Markdown kanonis yang terdampak pada giliran yang sama; jangan menunggu permintaan dokumentasi kedua.
 
 ## Batas Superpowers
 

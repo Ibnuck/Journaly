@@ -171,7 +171,7 @@ Implementasi pertama hanya menyelesaikan fondasi kelompok kuning. Targetnya buka
 - Jurnal standar untuk free writing, expressive writing, reflective journaling, gratitude journaling, dan brain dump. Perbedaan istilah tersebut tidak perlu menciptakan editor terpisah pada tahap pertama.
 - Label mood/emosi yang opsional.
 - Mode one-line yang menjaga entri tetap singkat.
-- Mode lima menit dengan timer yang tetap benar ketika aplikasi masuk background.
+- Mode lima menit dimulai langsung setelah dipilih, menghitung waktu dari deadline absolut agar tetap benar ketika aplikasi masuk background, lalu menyimpan otomatis dan menutup editor setelah save berhasil pada akhir sesi.
 - Kemampuan membaca kembali entri secara manual.
 - Privasi dasar: local-first, tidak mencatat isi jurnal ke log, dan opsi pengunci aplikasi menggunakan autentikasi perangkat sebelum rilis publik.
 - Empty state, error state, Dynamic Type, VoiceOver dasar, dark mode, serta pengujian alur kritis.
@@ -202,10 +202,11 @@ Jangan menambahkan item out-of-scope hanya karena mudah dilakukan atau tersedia 
 3. Pengguna melihat daftar entri atau empty state.
 4. Pengguna memilih membuat entri.
 5. Pengguna memilih cara menulis: standar, one-line, atau lima menit.
-6. Pengguna dapat memilih mood, tetapi boleh melewatinya.
-7. Pengguna menulis dan menyimpan.
-8. Entri muncul pada daftar.
-9. Pengguna dapat membuka, mengedit, atau menghapus entri tersebut.
+6. Jika memilih lima menit, editor terbuka dengan timer langsung berjalan tanpa ready state.
+7. Pengguna dapat memilih mood, tetapi boleh melewatinya.
+8. Pengguna menulis. Pada mode lima menit, deadline memicu save otomatis; editor baru menutup dan kembali ke daftar setelah save berhasil.
+9. Jika save otomatis gagal, editor tetap terbuka, seluruh tulisan dipertahankan, dan pengguna mendapat tindakan retry.
+10. Entri yang berhasil disimpan muncul pada daftar dan dapat dibuka, diedit, atau dihapus.
 
 Alur pencarian lokal:
 
@@ -233,9 +234,10 @@ Tidak boleh ada kewajiban memilih mood, mengisi judul, memenuhi jumlah kata, ata
 ### Journal Entry
 
 - ID stabil.
+- Title opsional yang terpisah dari body.
 - Isi teks.
 - Jenis: standard, oneLine, atau timedFiveMinutes.
-- Mood opsional dengan identifier stabil.
+- Emotion opsional dengan raw identifier stabil; UI boleh menyebut metadata ini sebagai mood atau suasana.
 - Tanggal dibuat dan terakhir diperbarui.
 - Data timer opsional untuk jenis timedFiveMinutes.
 - Status draft dapat ditambahkan bila dibutuhkan untuk pemulihan tulisan yang belum selesai.

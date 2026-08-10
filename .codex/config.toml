@@ -11,3 +11,4 @@ max_concurrent_threads_per_session = 2
 # Pedoman routing model/effort proyek ada di Journaly/Docs/MODEL_ROUTING.md.
 # Model utama tetap dipilih pengguna melalui antarmuka Codex.
 # Default proyek adalah satu agent; subagent hanya dipakai atas permintaan eksplisit pengguna.
+# Keputusan produk/UX/arsitektur yang disetujui eksplisit disinkronkan ke Markdown kanonis pada giliran yang sama sesuai Journaly/Docs/AGENTS.md.

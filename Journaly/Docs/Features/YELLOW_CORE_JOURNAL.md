@@ -26,7 +26,7 @@ Success signals yang layak divalidasi:
 - Standard free writing untuk expressive, reflective, gratitude, dan brain dump.
 - Create, read, update, delete dengan konfirmasi yang proporsional.
 - Pencarian lokal pada body/optional title, filter tanggal/mood sederhana, no-result recovery, dan history yang dapat dihapus.
-- Mood opsional dengan stable identifier.
+- `Emotion` opsional dengan raw identifier stabil; copy UI memakai mood/suasana.
 - One-line invariant yang tidak merusak teks.
 - Timer lima menit berdasarkan deadline absolut.
 - Local persistence, migration baseline, privacy lock sebelum beta.
@@ -53,7 +53,7 @@ Success signals yang layak divalidasi:
 
 1. Editor memakai navigation shell yang konsisten: keluar/kembali di kiri, konteks `Catatan Baru` atau `Edit Catatan` di tengah, dan `Simpan` di kanan.
 2. Standard menyediakan area menulis utama tanpa judul, jumlah kata, atau mood wajib. Mood tetap metadata opsional yang dapat dipilih, diganti, atau dihapus.
-3. One Line menjelaskan batas satu baris tanpa copy yang menghakimi. Five Minute menampilkan countdown dengan tenang; waktu habis tidak menyimpan, membuang, atau menutup tulisan secara otomatis.
+3. One Line menjelaskan batas satu baris tanpa copy yang menghakimi. Memilih Five Minute langsung membuka editor dengan countdown berjalan; deadline menyimpan otomatis dan menutup editor hanya setelah save berhasil.
 4. Journal Detail adalah read-only presentation yang sama ketika dibuka dari Journal List maupun Search. Ellipsis diizinkan hanya di Detail untuk action entry-specific `Edit Catatan` dan `Hapus Catatan`.
 5. Dirty editor meminta konfirmasi sebelum perubahan dibuang. Save failure mempertahankan seluruh teks, menyatakan bahwa catatan belum tersimpan, dan menawarkan retry.
 6. Judul sintetis pada papan desain hanyalah contoh presentasi; keputusan optional title atau content-derived preview tetap terbuka dan tidak boleh dianggap sebagai schema final.
@@ -77,10 +77,10 @@ Success signals yang layak divalidasi:
 ### Five-minute
 
 1. Pilih Five Minutes.
-2. Timer mulai sesuai kontrak JY-001.
+2. Editor terbuka dan timer langsung berjalan tanpa ready state.
 3. Background/foreground menghitung ulang dari deadline.
-4. Waktu habis tidak menghapus atau menyimpan diam-diam.
-5. Pengguna mengontrol penyimpanan dan dapat keluar sesuai draft policy.
+4. Saat deadline tercapai, aplikasi menyimpan otomatis dan kembali ke daftar setelah save berhasil tanpa completed screen.
+5. Jika save gagal, editor tetap terbuka, tulisan dipertahankan, dan pengguna dapat mencoba lagi. Pengguna tetap dapat keluar sesuai discard policy yang disetujui.
 
 ### Read/edit/delete
 
@@ -131,7 +131,7 @@ Success signals yang layak divalidasi:
 - List: initial/loading bila relevan, empty, content, recoverable error.
 - Search: idle, focused, recent history, filtering, results, no results, recoverable error, clear, dan cancel.
 - Editor: pristine, dirty, saving, saved, validation message, save failed, discard confirmation.
-- Timer: ready, running, background-resumed, completed, cancelled.
+- Timer: running, background-resumed, auto-saving, save-failed, dan cancelled; tidak ada ready atau completed screen.
 - Lock: disabled, authenticating, unlocked, cancelled, failed, unavailable, locked out.
 - Settings: loading, lock off/on, conditional relock picker, preference save success/failure, history clear confirmation/result, info/about.
 - Semua destructive action memiliki fokus VoiceOver yang benar dan tidak hanya dibedakan warna.
@@ -159,7 +159,7 @@ Kerjakan acceptance criteria rinci pada `WORKPLAN.md`; tabel ini tidak mengganti
 
 - Entry creation/update timestamp dan invariant.
 - Whitespace, newline, emoji, composed character, teks Indonesia, dan teks sangat panjang.
-- Mood nil/set/change/remove serta unknown legacy identifier.
+- Emotion nil/set/change/remove serta unknown legacy raw identifier.
 - Timer before/at/after deadline, clock jump, background gap, cancellation, dan deinit.
 - Lock state transitions dengan fake authentication.
 - Preference defaults/persistence, relock expiry dengan fake clock, default-mode mapping, dan history-clear coordination.
@@ -195,11 +195,11 @@ Kerjakan acceptance criteria rinci pada `WORKPLAN.md`; tabel ini tidak mengganti
 
 ## 9. Keputusan terbuka
 
-- Draft/autosave/discard behavior.
+- Draft/autosave/discard behavior untuk Standard dan One Line; mode Five Minute sudah diputuskan auto-save pada deadline dan hanya menutup setelah save berhasil.
 - Empty entry policy.
 - Apakah mode entry boleh diubah setelah entry dibuat; mode awal untuk entry baru sudah diputuskan default `Tanyakan setiap kali`.
-- Mood taxonomy/visual serta localization.
-- Optional title vs content-derived preview.
+- Display label, icon/emoji, warna, dan localization untuk lima Emotion; raw identifier domain sudah ditetapkan.
+- Aturan content-derived preview ketika title kosong.
 - Date-filter presets/exact range serta maksimum/retention recent search history.
 
 ## 10. Completion gate

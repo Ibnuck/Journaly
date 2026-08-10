@@ -122,6 +122,8 @@ Jika belum ada bukti, biarkan kotak `[ ]`. Jangan menebak atau memberi centang h
 
 ## 9. Pemeliharaan dokumentasi
 
+- Pengguna telah memberi izin berkelanjutan untuk sinkronisasi keputusan: setelah pengguna menyetujui atau mengganti keputusan produk, UX, scope, atau arsitektur secara eksplisit, perbarui seluruh Markdown kanonis yang terdampak pada giliran yang sama tanpa menunggu permintaan dokumentasi kedua. Jangan memperlakukan brainstorming, pertanyaan, atau usulan yang belum disetujui sebagai keputusan.
+- Sebelum menyelesaikan sinkronisasi, cari dan hilangkan teks lama yang bertentangan, lalu sebutkan dokumen yang diubah. Izin ini hanya mencakup dokumentasi dan konfigurasi agent yang diperlukan untuk menjaga aturan tersebut; source, test, asset, schema, dependency, dan project settings tetap milik pengguna.
 - Perubahan scope: perbarui `CODEX_CONTEXT.md`, roadmap, guide terkait, dan status dalam perubahan yang sama.
 - Perubahan arsitektur: perbarui `IOS_ARCHITECTURE.md` dan guide yang bergantung padanya.
 - Perubahan API Foundation Models atau model OS: perbarui tanggal verifikasi dan prompt/evaluation matrix.
