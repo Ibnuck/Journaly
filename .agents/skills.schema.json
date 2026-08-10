@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Journaly project skill manifest",
+  "type": "object",
+  "required": ["schemaVersion", "project", "currentStage", "designBatch", "skills"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "project": { "type": "string" },
+    "currentStage": { "type": "string" },
+    "defaultAgentCount": { "type": "integer", "minimum": 1 },
+    "designBatch": {
+      "type": "object",
+      "required": ["completionTrigger"],
+      "properties": {
+        "completionTrigger": { "type": "string" },
+        "reviewBeforeTrigger": { "type": "boolean" },
+        "writeCanonicalDesignDocsBeforeTrigger": { "type": "boolean" },
+        "startCodingBeforeTrigger": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "enabled", "activation"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string" },
+          "path": { "type": "string" },
+          "enabled": { "type": "boolean" },
+          "activation": { "type": "string" },
+          "source": { "type": "string" },
+          "version": { "type": "string" },
+          "license": { "type": "string" },
+          "copiedIntoProject": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "deferredSkills": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "deferredPolicy": { "type": "string" }
+  },
+  "additionalProperties": false
+}

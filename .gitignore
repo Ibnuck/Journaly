@@ -1,0 +1,335 @@
+# Journaly — Swift / Xcode ignore rules
+#
+# This file intentionally ignores generated output, machine-local state,
+# credentials, and caches. Shared project configuration must remain tracked.
+# Baseline references:
+# - https://github.com/github/gitignore/blob/main/Swift.gitignore
+# - https://github.com/github/gitignore/blob/main/Global/macOS.gitignore
+
+# -----------------------------------------------------------------------------
+# macOS metadata and filesystem artifacts
+# -----------------------------------------------------------------------------
+
+.DS_Store
+.DS_Store?
+.localized
+._*
+.AppleDouble
+.LSOverride
+__MACOSX/
+
+# Metadata that can appear when a repository is copied from a volume or share.
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.com.apple.timemachine.supported
+.PKInstallSandboxManager
+.PKInstallSandboxManager-SystemSoftware
+.hotfiles.btree
+.vol
+.file
+.disk_label*
+lost+found
+
+# Metadata created on AFP/SMB network shares.
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# -----------------------------------------------------------------------------
+# Xcode user-specific state
+# -----------------------------------------------------------------------------
+
+# Per-user breakpoints, schemes, workspace state, and UI preferences.
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad
+*.xccheckout
+*.xcscmblueprint
+*.moved-aside
+
+# Legacy Xcode per-user project settings. Keep historical default templates.
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# -----------------------------------------------------------------------------
+# Xcode build, index, archive, and test output
+# -----------------------------------------------------------------------------
+
+build/
+DerivedData/
+*.noindex/
+ModuleCache.noindex/
+Index.noindex/
+
+# Build intermediates that may escape the main build directory.
+*.hmap
+*.o
+*.d
+*.dia
+*.bc
+*.pcm
+*.swiftmodule
+*.swiftdoc
+*.swiftsourceinfo
+*.abi.json
+
+# App archives, exported products, symbols, and result bundles.
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.bcsymbolmap
+*.symbols
+*.xcresult
+
+# StoreKit local transaction history generated while testing.
+*.storekitdata
+
+# -----------------------------------------------------------------------------
+# Swift Package Manager
+# -----------------------------------------------------------------------------
+
+.build/
+.index-build/
+
+# Xcode-generated, user-specific workspace state for Swift packages.
+.swiftpm/xcode/package.xcworkspace/xcuserdata/
+
+# Build Server Protocol and SourceKit-LSP machine-local state.
+.bsp/
+.sourcekit-lsp/
+
+# Legacy SwiftPM dependency checkout directory. This project does not use a
+# source directory named Packages; remove this rule if that ever changes.
+/Packages/
+
+# Package.resolved is intentionally NOT ignored. For an application, commit it
+# when Swift packages are introduced so all environments resolve the same pins.
+# Package.swift and shared files under .swiftpm are also intentionally tracked.
+
+# -----------------------------------------------------------------------------
+# Swift and Xcode playgrounds
+# -----------------------------------------------------------------------------
+
+timeline.xctimeline
+playground.xcworkspace
+*.playground/xcuserdata/
+*.playgroundbook/Contents/UserModules/*/build/
+*.playgroundbook/Contents/UserModules/.build/
+
+# -----------------------------------------------------------------------------
+# Dependency managers
+# -----------------------------------------------------------------------------
+
+# Carthage build products are reproducible. Checkouts are left trackable by
+# default; add `Carthage/Checkouts/` only if the team chooses not to vendor them.
+Carthage/Build/
+
+# CocoaPods is not used by Journaly. GitHub's reference template recommends
+# making an explicit team decision instead of blindly ignoring Pods. If the
+# project adopts CocoaPods and chooses reproducible installation over vendoring,
+# uncomment the following line while continuing to commit Podfile.lock:
+# Pods/
+
+# Accio dependency-manager state.
+.accio/
+
+# Mint installs executable packages into this local directory when configured.
+.mint/
+
+# -----------------------------------------------------------------------------
+# Project generators and development tools
+# -----------------------------------------------------------------------------
+
+# Tuist caches and generated local artifacts. Tuist manifests remain tracked.
+.tuist-cache/
+.tuist-bin/
+Tuist/.build/
+
+# XcodeGen output is NOT ignored because Journaly currently commits its
+# Xcode project. If XcodeGen becomes the sole project source of truth, decide
+# explicitly whether generated .xcodeproj/.xcworkspace files should be ignored.
+
+# Linter, formatter, static-analysis, and code-generation caches.
+.swiftlint-cache/
+.swiftformat-cache/
+.swiftformat.cache
+.sourcery-cache/
+.periphery-cache/
+
+# LLBuild database and local build-system state.
+*.db-shm
+*.db-wal
+build.db
+
+# -----------------------------------------------------------------------------
+# Testing, coverage, profiling, and diagnostics
+# -----------------------------------------------------------------------------
+
+*.profraw
+*.profdata
+*.lcov
+coverage/
+CodeCoverage/
+test-results/
+TestResults/
+junit.xml
+
+# Runtime diagnostics and local crash reports may contain sensitive text.
+*.log
+*.trace
+*.crash
+*.ips
+*.pid
+*.pid.lock
+
+# Built DocC archives are generated output. Source .docc catalogs stay tracked.
+*.doccarchive
+
+# Snapshot reference images and test fixtures are intentionally NOT ignored;
+# they are test inputs. Ignore only tool-generated failure diffs if introduced.
+
+# -----------------------------------------------------------------------------
+# fastlane and Ruby tooling
+# -----------------------------------------------------------------------------
+
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output/
+fastlane/builds/
+
+# Bundler installation state. Gemfile and Gemfile.lock remain tracked.
+.bundle/
+vendor/bundle/
+.ruby-lsp/
+
+# -----------------------------------------------------------------------------
+# Editors and IDEs
+# -----------------------------------------------------------------------------
+
+# Vim, Neovim, Emacs, and generic editor backup files.
+*.swp
+*.swo
+*.swn
+*~
+\#*\#
+.#*
+
+# Sublime Text user workspace. Project definitions may be shared.
+*.sublime-workspace
+
+# Visual Studio Code: ignore user-local state while allowing shared team files.
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+!*.code-workspace
+*.vsix
+
+# JetBrains/AppCode user-local and generated state. Shared project settings are
+# not ignored wholesale so the team can intentionally commit useful settings.
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries/
+.idea/**/shelf/
+.idea/**/aws.xml
+.idea/**/contentModel.xml
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/uiDesigner.xml
+.idea/**/dbnavigator.xml
+.idea/**/mongoSettings.xml
+.idea/**/httpRequests/
+.idea/**/copilot.data.migration.*.xml
+.idea/caches/build_file_checksums.ser
+.idea/.cache/
+.idea_modules/
+*.iws
+cmake-build-*/
+
+# -----------------------------------------------------------------------------
+# Secrets, signing credentials, and machine-local configuration
+# -----------------------------------------------------------------------------
+
+# Environment files may contain credentials. A sanitized example is allowed.
+.env
+.env.*
+!.env.example
+
+# Private xcconfig variants. Shared non-secret .xcconfig files remain tracked.
+Secrets.xcconfig
+*.private.xcconfig
+*.local.xcconfig
+
+# Apple signing certificates, private keys, and provisioning profiles.
+*.cer
+*.p12
+*.p8
+AuthKey_*.p8
+*.pem
+*.key
+*.keychain
+*.keychain-db
+*.mobileprovision
+*.provisionprofile
+
+# Common local SSH private-key filenames if accidentally copied into the repo.
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# -----------------------------------------------------------------------------
+# Temporary, cache, backup, and generated export directories
+# -----------------------------------------------------------------------------
+
+.cache/
+.tmp/
+tmp/
+Temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+*.rej
+
+# Conventional directories for locally exported builds and release artifacts.
+Artifacts/
+artifacts/
+Releases/
+
+# -----------------------------------------------------------------------------
+# Intentionally tracked — do not add broad rules that hide these
+# -----------------------------------------------------------------------------
+#
+# - Journaly.xcodeproj and any future shared .xcworkspace
+# - xcshareddata and shared Xcode schemes
+# - Swift source, tests, assets, localization, and entitlements
+# - Package.swift and Package.resolved
+# - Gemfile and Gemfile.lock
+# - Podfile and Podfile.lock if CocoaPods is ever approved
+# - Shared, non-secret .xcconfig files
+# - PrivacyInfo.xcprivacy
+# - Journaly/Docs/**/*.md and Journaly/Docs/**/*.txt
+# - Test fixtures and snapshot reference images

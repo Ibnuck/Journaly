@@ -1,0 +1,53 @@
+{
+  "$schema": "./skills.schema.json",
+  "schemaVersion": 1,
+  "project": "Journaly",
+  "currentStage": "design-intake",
+  "defaultAgentCount": 1,
+  "designBatch": {
+    "completionTrigger": "DESAIN MVP 1 SUDAH SELESAI SEMUA",
+    "reviewBeforeTrigger": false,
+    "writeCanonicalDesignDocsBeforeTrigger": false,
+    "startCodingBeforeTrigger": false
+  },
+  "skills": [
+    {
+      "id": "journaly-mentor",
+      "kind": "project-local",
+      "path": ".agents/skills/journaly-mentor",
+      "enabled": true,
+      "activation": "always"
+    },
+    {
+      "id": "journaly-sketch-review",
+      "kind": "project-local",
+      "path": ".agents/skills/journaly-sketch-review",
+      "enabled": true,
+      "activation": "sketch screenshot intake and consolidated design review"
+    },
+    {
+      "id": "swiftui-pro",
+      "kind": "project-local-third-party",
+      "path": ".agents/skills/swiftui-pro",
+      "enabled": true,
+      "activation": "SwiftUI learning and implementation stage",
+      "source": "https://github.com/twostraws/swiftui-agent-skill/tree/main/swiftui-pro",
+      "version": "1.1",
+      "license": "MIT"
+    },
+    {
+      "id": "superpowers",
+      "kind": "installed-plugin",
+      "enabled": true,
+      "activation": "only when a matching Superpowers workflow is actually needed",
+      "copiedIntoProject": false
+    }
+  ],
+  "deferredSkills": [
+    "SwiftData specialist",
+    "Swift concurrency specialist",
+    "Swift Testing specialist",
+    "Foundation Models specialist"
+  ],
+  "deferredPolicy": "Add a specialist skill only when its implementation phase begins and after its source has been reviewed."
+}

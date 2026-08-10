@@ -1,0 +1,13 @@
+# Konfigurasi Codex lokal untuk repositori Journaly.
+# Skill lokal ditemukan otomatis dari .agents/skills/.
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 2
+
+# Model dan reasoning effort sengaja tidak dikunci di sini.
+# Dengan begitu, sesi dapat memakai pilihan yang sesuai dengan jenis pekerjaan.
+
+# Pedoman routing model/effort proyek ada di Journaly/Docs/MODEL_ROUTING.md.
+# Model utama tetap dipilih pengguna melalui antarmuka Codex.
+# Default proyek adalah satu agent; subagent hanya dipakai atas permintaan eksplisit pengguna.
