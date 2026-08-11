@@ -23,6 +23,10 @@ Jika Codex menemukan keputusan produk terbuka yang mengubah UX atau data model, 
 - Gunakan Source Control Xcode sebagai jalur utama. Semua perubahan satu scope boleh dipilih/stage sekaligus setelah daftar file dan diff diperiksa.
 - Setelah pull request ID selesai diterima ke `dev`, perbarui local `dev`, lalu buat branch `feature/<id>-<scope>` berikutnya dari `dev`.
 - Jangan meminta pengguna mengulangi tindakan Git atau verifikasi yang sudah dikonfirmasi selesai. Bila workspace lokal tampak berbeda, diagnosis sebagai masalah state/sinkronisasi tanpa menghapus fakta yang diberikan pengguna.
+- Setelah satu ID implementasi memenuhi acceptance criteria dan bukti verifikasi relevan tersedia, selesaikan alur `review changes → stage → commit → push → pull request ke dev` sebelum memulai ID berikutnya.
+- Gunakan antarmuka Source Control Xcode sebagai jalur utama karena pengguna bekerja melalui Xcode. Terminal hanya menjadi alternatif atas permintaan pengguna atau ketika operasi tidak tersedia dengan jelas di Xcode.
+- Semua perubahan boleh dipilih/stage sekaligus bila daftar file dan diff sudah diperiksa serta seluruhnya termasuk satu scope. Jangan memakai `Stage All` untuk memasukkan perubahan lain yang tidak terkait.
+- Setelah pull request diterima ke `dev`, perbarui local `dev`, lalu buat branch `feature/<id>-<scope>` berikutnya dari `dev` tersebut. Stacked branch/PR hanya dipakai bila pengguna sengaja memilih workflow itu dan memahami konsekuensinya.
 
 ## Jalur pembelajaran pendukung
 
@@ -74,8 +78,10 @@ Putuskan:
 
 - Entri memiliki title opsional yang terpisah dari body; body tetap area menulis utama dan title kosong valid.
 - One-line menyimpan body tanpa title, membatasi maksimum `250` karakter yang dipersepsikan pengguna (`String.count`), tidak menerima newline sebagai isi tersimpan, dan UI menampilkan penghitung `jumlah/250`.
+- Definisi one-line: satu kalimat/entry singkat maksimal 250 karakter, disimpan sebagai body dengan title `nil`, memakai penghitung `jumlah/250`, dan tidak memotong kelebihan input secara diam-diam.
 - Daftar awal mood dan apakah dapat memilih lebih dari satu.
 - Perilaku timer lima menit: memilih mode langsung memulai timer tanpa ready state; pengguna boleh memilih Selesai/Simpan lebih awal dan `endedAt` mencatat waktu aktual. Jika tidak diselesaikan lebih awal, deadline memicu save otomatis dan editor menutup hanya setelah save berhasil, tanpa completed screen. Save failure mempertahankan tulisan dan menawarkan retry.
+- Perilaku timer lima menit: memilih mode langsung memulai timer tanpa ready state. Pengguna boleh menyelesaikan sesi lebih awal melalui Simpan/Selesai; jika tidak, deadline memicu save otomatis. Kedua jalur menutup editor hanya setelah save berhasil, tanpa completed screen. Save failure mempertahankan tulisan dan menawarkan retry.
 - Perilaku draft/autosave.
 - Mode awal default `Tanyakan setiap kali`; Settings kelak dapat memilih Standard, Satu Baris, atau 5 Menit untuk create flow berikutnya.
 - Pilihan filter tanggal sederhana serta batas jumlah/retention riwayat pencarian lokal.
@@ -172,7 +178,10 @@ Implementasi:
 Acceptance criteria:
 
 - Standard entry valid dengan mood maupun tanpa mood.
-- Isi kosong ditangani sesuai keputusan produk.
+- Entry hanya valid jika minimal title atau body memiliki karakter non-whitespace; title whitespace-only dinormalisasi menjadi `nil` tanpa mengubah casing/isi teks non-empty.
+- `updatedAt` tidak boleh lebih awal daripada `createdAt`.
+- Standard dan one-line tidak boleh membawa `TimedSession`; timed entry wajib membawa sesi yang sudah berakhir.
+- Entry `oneLine` merepresentasikan kalimat sebagai body dan tidak menyimpan title atau judul sintetis; batas satu kalimat/newline tetap diimplementasikan pada JY-500.
 - One-line dan timed entry dapat direpresentasikan tanpa state kontradiktif.
 - Unit test untuk invariant model lulus.
 
@@ -339,15 +348,19 @@ Implementasi:
 - Terapkan aturan hasil JY-001 di domain dan UI.
 - Batasi body maksimum `250` karakter berbasis `String.count`, simpan tanpa title, dan tampilkan penghitung `jumlah/250` di area input.
 - Jangan memotong paste atau input berlebih secara diam-diam; pertahankan teks pengguna dan tampilkan batas/validasi yang dapat dipulihkan.
+- Gunakan satu input body tanpa title; Journal List memakai body sebagai identitas entry ketika `kind == .oneLine`.
+- Batasi entry menjadi maksimal 250 karakter yang dirasakan pengguna dan tampilkan penghitung `jumlah/250` pada input.
 - Jelaskan batasan kepada pengguna tanpa bahasa menghukum.
-- Paste, dictation, emoji, dan teks multibahasa harus ditangani dengan benar.
+- Paste, dictation, emoji, composed character, newline, dan teks multibahasa harus ditangani dengan benar; input yang melebihi batas tetap terlihat agar dapat diperbaiki, bukan dipotong diam-diam.
 
 Acceptance criteria:
 
 - Validasi tidak bergantung pada asumsi ASCII.
 - Tepat `250` karakter valid; karakter ke-251 tidak dapat disimpan sampai input kembali memenuhi batas.
+- Batas 249, 250, dan 251 karakter diuji berdasarkan karakter yang dirasakan pengguna, termasuk emoji/composed character.
 - Input yang melanggar aturan tidak menyebabkan kehilangan teks.
-- Entry tersimpan sebagai `oneLine` dan dapat diedit.
+- Entry tersimpan sebagai `oneLine` dengan kalimat pada body, title `nil`, tanpa judul sintetis, dan dapat diedit.
+- Journal List serta Detail menampilkan kalimat asli sebagai isi/identitas utama dan tanggal dari `createdAt` sebagai metadata terpisah.
 - Unit test mencakup newline, whitespace, emoji, dan teks Indonesia.
 
 ## Phase 6 — Five-minute mode
@@ -362,6 +375,7 @@ Implementasi:
 - Hitung waktu tersisa dari start/deadline absolut.
 - Modelkan sesi running serta metadata ended/cancelled yang diperlukan. Jangan menambahkan ready atau paused state; metadata sesi berakhir bukan completed screen.
 - Sesi boleh berakhir lebih awal melalui tindakan eksplisit Selesai/Simpan; `endedAt` mencatat waktu aktual selama tidak mendahului `startedAt`.
+- Modelkan sesi running serta metadata ended/cancelled yang diperlukan, termasuk `endedAt` sebelum deadline ketika pengguna memilih Simpan/Selesai lebih awal. Jangan menambahkan ready atau paused state; metadata sesi berakhir bukan completed screen.
 
 Acceptance criteria:
 
@@ -378,6 +392,7 @@ Implementasi:
 - Gunakan visual timer yang dapat diakses.
 - Mulai timer segera setelah pengguna memilih mode lima menit; jangan tampilkan ready state.
 - Sediakan tindakan Selesai/Simpan agar pengguna dapat mengakhiri dan menyimpan sesi sebelum deadline.
+- Sediakan tindakan Simpan/Selesai agar pengguna dapat mengakhiri sesi lebih awal; catat `endedAt` saat tindakan dipilih dan gunakan alur save yang sama.
 - Tangani app background/foreground dengan menghitung ulang deadline.
 - Saat deadline tercapai, lakukan save otomatis dan tutup editor hanya setelah save berhasil; jangan tampilkan completed screen.
 - Jika save gagal, pertahankan seluruh isi di editor dan tawarkan retry. Isi juga tidak boleh hilang ketika app berpindah lifecycle state.
@@ -385,6 +400,7 @@ Implementasi:
 Acceptance criteria:
 
 - Entry tersimpan sebagai `timedFiveMinutes`.
+- Sesi yang diselesaikan lebih awal menyimpan `endedAt` aktual dan hanya menutup editor setelah save berhasil.
 - Deadline yang lewat saat background memicu penyelesaian/save ketika aplikasi aktif kembali.
 - Save failure tidak menutup editor atau membuang tulisan.
 - VoiceOver dapat mengetahui waktu tersisa tanpa pengumuman setiap detik yang mengganggu.

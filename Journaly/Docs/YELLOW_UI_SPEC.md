@@ -483,6 +483,7 @@ Margin konten dasar mengikuti `20 pt`. Metadata berada dalam flow di atas editor
 - Fokus awal boleh berada pada title. Return memindahkan fokus ke body; title kosong tetap valid.
 - Placeholder title: `Judul (opsional)` atau copy lain yang disetujui. Placeholder body: `Mulai menulis…`.
 - Menyimpan satu kalimat tanpa title harus tetap memungkinkan body menjadi isi utama, bukan menghasilkan entry dengan body kosong tanpa disadari.
+- Save manual tidak membuat entry jika title dan body sama-sama kosong/whitespace; UI memberi feedback tenang. Title whitespace-only diperlakukan sebagai tidak ada title.
 - Title dan body mempertahankan casing yang diketik pengguna; jangan otomatis mengubah title menjadi uppercase.
 
 ### 14.3 Keyboard dan toolbar
@@ -500,6 +501,7 @@ Margin konten dasar mengikuti `20 pt`. Metadata berada dalam flow di atas editor
 - Label aksesibilitas mengumumkan sisa waktu secara bermakna dan tidak membacakan setiap detik secara mengganggu.
 - Saat mencapai `00:00`, timer memicu save otomatis. Setelah save berhasil, editor langsung menutup dan kembali ke Journal List tanpa completed screen.
 - Pengguna boleh menekan Selesai/Simpan sebelum `00:00`; sesi mencatat `endedAt` aktual lalu menjalankan alur save yang sama.
+- Jika title dan body sama-sama kosong/whitespace pada `00:00`, editor menutup tanpa membuat entry kosong.
 - Jika deadline terlewati ketika aplikasi berada di background, hitung ulang saat aktif dan jalankan alur save yang sama.
 - Jika save gagal, jangan menutup editor atau membuang tulisan; pertahankan seluruh input dan tampilkan retry yang jelas.
 - State yang wajib direview kemudian: running, background-resumed, auto-saving, save-failed, cancelled, dan keyboard visible.
@@ -508,6 +510,7 @@ Margin konten dasar mengikuti `20 pt`. Metadata berada dalam flow di atas editor
 
 - Judul screen tetap `Catatan Baru`; prompt utama `Satu kalimat untuk hari ini`.
 - Supporting copy: `Cukup satu kalimat; tidak perlu sempurna.`
+- Editor tidak menampilkan title field. Kalimat disimpan sebagai body, title `nil`, dan Journal List memakai kalimat itu sebagai identitas utama tanpa judul sintetis.
 - Input dapat membungkus menjadi lebih dari satu baris visual pada Dynamic Type. Batas produk adalah satu kalimat/entry singkat, bukan tinggi satu baris pixel.
 - Body maksimum `250` karakter yang dipersepsikan pengguna (`String.count`) dan tidak memiliki title.
 - Tampilkan penghitung `jumlah/250` pada tepi bawah area input seperti contoh Sketch; penghitung membantu orientasi dan bukan pesan kesalahan.
