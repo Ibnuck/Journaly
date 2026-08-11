@@ -53,7 +53,7 @@ Success signals yang layak divalidasi:
 
 1. Editor memakai navigation shell yang konsisten: keluar/kembali di kiri, konteks `Catatan Baru` atau `Edit Catatan` di tengah, dan `Simpan` di kanan.
 2. Standard menyediakan area menulis utama tanpa judul, jumlah kata, atau mood wajib. Mood tetap metadata opsional yang dapat dipilih, diganti, atau dihapus.
-3. One Line menjelaskan batas satu baris tanpa copy yang menghakimi. Memilih Five Minute langsung membuka editor dengan countdown berjalan; deadline menyimpan otomatis dan menutup editor hanya setelah save berhasil.
+3. One Line menjelaskan batas `250` karakter tanpa copy yang menghakimi dan menampilkan penghitung `jumlah/250`. Memilih Five Minute langsung membuka editor dengan countdown berjalan; pengguna boleh menyimpan lebih awal, sedangkan deadline menyimpan otomatis dan menutup editor hanya setelah save berhasil.
 4. Journal Detail adalah read-only presentation yang sama ketika dibuka dari Journal List maupun Search. Ellipsis diizinkan hanya di Detail untuk action entry-specific `Edit Catatan` dan `Hapus Catatan`.
 5. Dirty editor meminta konfirmasi sebelum perubahan dibuang. Save failure mempertahankan seluruh teks, menyatakan bahwa catatan belum tersimpan, dan menawarkan retry.
 6. Judul sintetis pada papan desain hanyalah contoh presentasi; keputusan optional title atau content-derived preview tetap terbuka dan tidak boleh dianggap sebagai schema final.
@@ -70,8 +70,8 @@ Success signals yang layak divalidasi:
 ### One-line
 
 1. Pilih One Line.
-2. UI menjelaskan batas singkat tanpa memberi rasa gagal.
-3. Paste/newline dinormalisasi sesuai aturan domain.
+2. UI menjelaskan maksimum `250` karakter dan menampilkan penghitung `jumlah/250` tanpa memberi rasa gagal.
+3. Entry menyimpan body tanpa title. Newline tidak diterima sebagai isi tersimpan; paste/input berlebih tidak dipotong diam-diam.
 4. Pengguna dapat menyimpan, mengedit, atau mengubah mode hanya jika keputusan UX mengizinkan.
 
 ### Five-minute
@@ -79,8 +79,9 @@ Success signals yang layak divalidasi:
 1. Pilih Five Minutes.
 2. Editor terbuka dan timer langsung berjalan tanpa ready state.
 3. Background/foreground menghitung ulang dari deadline.
-4. Saat deadline tercapai, aplikasi menyimpan otomatis dan kembali ke daftar setelah save berhasil tanpa completed screen.
-5. Jika save gagal, editor tetap terbuka, tulisan dipertahankan, dan pengguna dapat mencoba lagi. Pengguna tetap dapat keluar sesuai discard policy yang disetujui.
+4. Pengguna boleh menekan Selesai/Simpan sebelum deadline; `endedAt` mencatat waktu aktual dan alur save normal dijalankan.
+5. Jika tidak diselesaikan lebih awal, saat deadline tercapai aplikasi menyimpan otomatis dan kembali ke daftar setelah save berhasil tanpa completed screen.
+6. Jika save gagal, editor tetap terbuka, tulisan dipertahankan, dan pengguna dapat mencoba lagi. Pengguna tetap dapat keluar sesuai discard policy yang disetujui.
 
 ### Read/edit/delete
 
@@ -114,7 +115,7 @@ Success signals yang layak divalidasi:
 - Body tidak boleh hilang karena trimming/normalization tersembunyi.
 - Empty/whitespace save behavior diputuskan di JY-001 dan diuji.
 - `createdAt <= updatedAt`.
-- One-line tidak menerima karakter newline setelah normalisasi yang disetujui.
+- One-line tidak memiliki title, tidak menerima newline sebagai isi tersimpan, dan body maksimum `250` karakter berdasarkan `String.count`.
 - Timer state dihitung dari clock/deadline injectable, bukan jumlah tick UI.
 - Repository error tidak boleh membuat UI mengklaim save berhasil.
 - Delete dan migration bersifat konsisten; tidak ada zombie entry.
@@ -195,7 +196,7 @@ Kerjakan acceptance criteria rinci pada `WORKPLAN.md`; tabel ini tidak mengganti
 
 ## 9. Keputusan terbuka
 
-- Draft/autosave/discard behavior untuk Standard dan One Line; mode Five Minute sudah diputuskan auto-save pada deadline dan hanya menutup setelah save berhasil.
+- Draft/autosave/discard behavior untuk Standard dan One Line; mode Five Minute sudah diputuskan dapat disimpan lebih awal atau auto-save pada deadline dan hanya menutup setelah save berhasil.
 - Empty entry policy.
 - Apakah mode entry boleh diubah setelah entry dibuat; mode awal untuk entry baru sudah diputuskan default `Tanyakan setiap kali`.
 - Display label, icon/emoji, warna, dan localization untuk lima Emotion; raw identifier domain sudah ditetapkan.

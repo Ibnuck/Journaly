@@ -274,8 +274,10 @@ Aturan kualitas:
 - Create dan update menerima domain `JournalEntry`; delete hanya menerima `UUID` karena data lain tidak diperlukan untuk menghapus target.
 - Semua daftar dan hasil pencarian diurutkan menurut `createdAt` terbaru. Edit tidak memindahkan entry lama ke posisi teratas; ID menjadi tie-breaker stabil ketika timestamp sama.
 - `JournalSearchCriteria` membawa text query opsional, rentang waktu setengah terbuka `awal termasuk ..< akhir`, dan maksimal satu `Emotion` opsional. Filter aktif digabungkan dengan AND; criteria kosong sama dengan daftar normal.
+- Criteria memakai property `query`, `createdAtRange`, dan `emotion` yang semuanya opsional dengan default `nil`. Query kosong atau whitespace-only tidak mengaktifkan filter text.
+- Text matching pada fake menggunakan pencocokan locale-aware yang tidak peka kapital/diakritik; teks asli tidak dimodifikasi. Tie-breaker ID membandingkan `uuidString` ascending karena `UUID` tidak memiliki operator urutan langsung.
 - Error persistence direpresentasikan sebagai `JournalRepositoryError`: `duplicateEntry`, `notFound`, `readFailed`, `createFailed`, `updateFailed`, dan `deleteFailed`. Error konkret SwiftData tidak bocor melalui kontrak.
-- Domain value yang melintasi boundary concurrency harus memenuhi `Sendable`; ini adalah pemeriksaan keamanan concurrency dan bukan pengiriman data melalui jaringan.
+- `JournalRepository`, error repository, search criteria, dan domain value yang melintasi boundary concurrency harus memenuhi `Sendable`; ini adalah pemeriksaan keamanan concurrency dan bukan pengiriman data melalui jaringan.
 - Protocol dibuat pada boundary yang benar-benar perlu diganti atau diuji, bukan untuk setiap tipe.
 - Desain lengkap dan strategi fake/test JY-201 berada pada `JY_201_REPOSITORY_CONTRACT.md`.
 

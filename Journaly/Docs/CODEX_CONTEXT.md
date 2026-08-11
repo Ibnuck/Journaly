@@ -118,7 +118,7 @@ Warna berikut berasal dari peta ideation dan mewakili kelompok fitur. Semua nama
 - Mayoritas metode tersebut menggunakan editor jurnal biasa.
 - Mood journaling berarti entri biasa yang dapat diberi label emosi secara opsional.
 - 5-minute journal memiliki timer lima menit.
-- One-line-a-day membatasi tulisan menjadi satu kalimat/baris singkat.
+- One-line-a-day menyimpan body tanpa title, tidak menerima newline sebagai isi tersimpan, dan membatasi maksimum `250` karakter yang dipersepsikan pengguna (`String.count`). UI menampilkan penghitung `jumlah/250`.
 - Pencarian lokal membantu menemukan kembali jurnal berdasarkan teks, judul bila tersedia, tanggal, dan mood tanpa AI atau jaringan.
 - Tidak memakai prompt dan tidak memakai LLM pada tahap pertama.
 
@@ -170,8 +170,8 @@ Implementasi pertama hanya menyelesaikan fondasi kelompok kuning. Targetnya buka
 - Halaman Pengaturan sederhana untuk app lock, waktu kunci kembali, mode menulis awal, pengelolaan riwayat pencarian, informasi penyimpanan lokal, privasi, dan versi aplikasi.
 - Jurnal standar untuk free writing, expressive writing, reflective journaling, gratitude journaling, dan brain dump. Perbedaan istilah tersebut tidak perlu menciptakan editor terpisah pada tahap pertama.
 - Label mood/emosi yang opsional.
-- Mode one-line yang menjaga entri tetap singkat.
-- Mode lima menit dimulai langsung setelah dipilih, menghitung waktu dari deadline absolut agar tetap benar ketika aplikasi masuk background, lalu menyimpan otomatis dan menutup editor setelah save berhasil pada akhir sesi.
+- Mode one-line yang menjaga entri tetap singkat dengan batas `250` karakter dan penghitung yang terlihat.
+- Mode lima menit dimulai langsung setelah dipilih dan menghitung waktu dari deadline absolut agar tetap benar ketika aplikasi masuk background. Pengguna boleh menyelesaikan/menyimpan lebih awal; jika tidak, deadline menyimpan otomatis dan menutup editor setelah save berhasil.
 - Kemampuan membaca kembali entri secara manual.
 - Privasi dasar: local-first, tidak mencatat isi jurnal ke log, dan opsi pengunci aplikasi menggunakan autentikasi perangkat sebelum rilis publik.
 - Empty state, error state, Dynamic Type, VoiceOver dasar, dark mode, serta pengujian alur kritis.
@@ -204,7 +204,7 @@ Jangan menambahkan item out-of-scope hanya karena mudah dilakukan atau tersedia 
 5. Pengguna memilih cara menulis: standar, one-line, atau lima menit.
 6. Jika memilih lima menit, editor terbuka dengan timer langsung berjalan tanpa ready state.
 7. Pengguna dapat memilih mood, tetapi boleh melewatinya.
-8. Pengguna menulis. Pada mode lima menit, deadline memicu save otomatis; editor baru menutup dan kembali ke daftar setelah save berhasil.
+8. Pengguna menulis. Pada mode lima menit, pengguna boleh menyelesaikan/menyimpan lebih awal; jika tidak, deadline memicu save otomatis. Editor baru menutup dan kembali ke daftar setelah save berhasil.
 9. Jika save otomatis gagal, editor tetap terbuka, seluruh tulisan dipertahankan, dan pengguna mendapat tindakan retry.
 10. Entri yang berhasil disimpan muncul pada daftar dan dapat dibuka, diedit, atau dihapus.
 
@@ -299,7 +299,7 @@ About versi LLM dibuat paling akhir setelah fitur kuning selesai. Jangan menyama
 - Deployment target final; rekomendasi teknis awal adalah iOS 17 atau lebih baru.
 - Daftar label mood dan representasi visualnya.
 - Label final untuk “About Us” manual.
-- Apakah judul entri opsional perlu tersedia atau cukup memakai cuplikan isi.
+- Copy placeholder serta aturan tampilan cuplikan ketika title Standard kosong; domain sudah memutuskan title Standard opsional dan One Line tidak memiliki title.
 - Perilaku draft/autosave yang diinginkan pengguna.
 - Batas jumlah/retention riwayat pencarian dan pilihan filter tanggal sederhana yang tampil pada versi pertama.
 - Bahasa peluncuran pertama: Indonesia saja atau Indonesia dan Inggris.
@@ -335,7 +335,7 @@ Keputusan UI/navigation kuning yang sudah final:
 - Empty state dan populated Journal List memakai shell yang sama: judul `Jurnal`, tombol Search, tombol Settings, serta satu tombol compose berbentuk pensil hijau.
 - Search dibuka oleh ikon `magnifyingglass`, Settings oleh `gearshape`, compose membuka pemilih mode menulis, dan item jurnal maupun hasil Search membuka Journal Detail yang sama.
 - Journal List fase kuning tidak memakai tombol ellipsis. Search tidak menampilkan tombol compose, dan Search serta Settings selalu menyediakan jalur kembali yang jelas.
-- Ellipsis hanya digunakan pada Journal Detail untuk action entry-specific berupa Edit dan Delete. Editor menjaga tulisan saat save gagal, meminta konfirmasi sebelum membuang perubahan, dan tidak melakukan auto-save/auto-delete saat timer selesai.
+- Ellipsis hanya digunakan pada Journal Detail untuk action entry-specific berupa Edit dan Delete. Editor menjaga tulisan saat save gagal dan meminta konfirmasi sebelum membuang perubahan. Mode lima menit boleh disimpan lebih awal; bila tetap berjalan sampai deadline, aplikasi melakukan save otomatis dan baru menutup editor setelah save berhasil.
 - Gambar generatif hanya memberi arah visual. Dokumen Markdown dan review desain Sketch menjadi sumber keputusan perilaku, copy, aksesibilitas, dan kelayakan implementasi.
 
 Keputusan proses belajar yang sudah final:

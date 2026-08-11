@@ -35,6 +35,8 @@ delete(id: UUID)            async throws
 search(JournalSearchCriteria) async throws -> [JournalEntry]
 ```
 
+`JournalRepository` sendiri memenuhi `Sendable`. Hal ini membuat dependency repository aman dibawa ke boundary actor/feature model; conformance tersebut tidak menentukan thread atau tempat eksekusi.
+
 Create dan update tidak mengembalikan object karena ID, tanggal, isi, jenis, emotion, dan session final sudah diberikan caller melalui domain `JournalEntry`. Keberhasilan ditandai fungsi selesai tanpa error.
 
 ## 3. Semantik CRUD dan urutan
@@ -42,6 +44,7 @@ Create dan update tidak mengembalikan object karena ID, tanggal, isi, jenis, emo
 - `fetchAll` mengembalikan `createdAt` terbaru lebih dahulu.
 - Edit tidak memindahkan jurnal lama ke atas karena urutan arsip mengikuti waktu jurnal dibuat, bukan waktu terakhir diedit.
 - Jika dua entry memiliki `createdAt` sama, ID menjadi tie-breaker deterministik; urutan ID yang dipakai adalah ascending.
+- Karena `UUID` tidak memiliki operator urutan langsung, fake dan implementasi persistence membandingkan `id.uuidString` secara ascending untuk tie-breaker yang sama dan dapat diuji.
 - `find` mengembalikan entry yang cocok atau `nil`; tidak ditemukan bukan kegagalan persistence.
 - `create` menerima ID baru. ID yang sudah ada melempar `duplicateEntry` agar entry lama tidak ditimpa diam-diam.
 - `update` mengganti entry dengan ID yang sama. ID yang tidak tersedia melempar `notFound`.
@@ -51,9 +54,11 @@ Create dan update tidak mengembalikan object karena ID, tanggal, isi, jenis, emo
 
 `JournalSearchCriteria` merupakan domain value yang membawa:
 
-- text query opsional;
-- rentang waktu opsional;
-- paling banyak satu `Emotion` opsional.
+- `query: String?`;
+- `createdAtRange: Range<Date>?`;
+- `emotion: Emotion?`.
+
+Tipe ini memenuhi `Equatable` dan `Sendable`. Initializer menyediakan nilai default `nil` untuk ketiga property sehingga `JournalSearchCriteria()` merupakan criteria kosong yang valid.
 
 Rentang waktu memakai bentuk setengah terbuka:
 
@@ -68,6 +73,8 @@ Text search:
 - mencocokkan optional title dan body;
 - case-insensitive: `pagi`, `Pagi`, dan `PAGI` dianggap cocok;
 - diacritic-insensitive: `cafe` dapat cocok dengan `café`;
+- query `nil`, string kosong, atau hanya whitespace/newline dianggap tidak mengaktifkan filter text;
+- fake memakai pencocokan locale-aware seperti `localizedStandardContains` untuk memenuhi behavior tersebut;
 - tidak mengubah title/body asli yang tersimpan.
 
 Jika lebih dari satu filter aktif, semuanya digabungkan dengan AND. Entry harus memenuhi text, rentang waktu, dan emotion yang aktif. Filter yang tidak diisi tidak menjadi syarat. Criteria kosong sama dengan `fetchAll`.
@@ -87,13 +94,17 @@ updateFailed
 deleteFailed
 ```
 
+Tipe error memenuhi `Error`, `Equatable`, dan `Sendable`. Keenam case tidak membawa associated value agar error tidak membocorkan body, title, query, atau error persistence yang dapat memuat data sensitif.
+
 `readFailed` dipakai untuk kegagalan teknis pada fetch, find, atau search. Error konkret SwiftData tidak keluar melalui kontrak agar Feature tidak bergantung pada persistence implementation. Error juga tidak membawa body, title, query, atau metadata sensitif lain.
 
 ## 6. Concurrency dan Sendable
 
-Repository serta nilai yang melintasi boundary concurrency mengikuti strict concurrency Swift 6. `JournalEntry`, `EntryKind`, `Emotion`, `TimedSession`, `JournalSearchCriteria`, dan `JournalRepositoryError` memenuhi kebutuhan `Sendable`.
+Repository serta nilai yang melintasi boundary concurrency mengikuti strict concurrency Swift 6. `JournalRepository`, `JournalEntry`, `EntryKind`, `Emotion`, `TimedSession`, `JournalSearchCriteria`, dan `JournalRepositoryError` memenuhi kebutuhan `Sendable`.
 
 `Sendable` hanya memberi tahu compiler bahwa sebuah nilai aman dipindahkan antara konteks concurrency. Ia tidak mengirim data ke internet dan tidak berarti operasi berjalan di background.
+
+Conformance `Sendable` dan actor isolation adalah dua konsep berbeda. JY-201 tidak menambahkan atau menghapus `nonisolated` secara spekulatif; modifier isolation yang sudah ada dipertahankan dan perubahan hanya dilakukan bila compiler Swift 6 menunjukkan kebutuhan konkret.
 
 Fake berbasis memory menggunakan actor untuk melindungi collection entry mutable agar hanya satu akses terisolasi yang memodifikasinya pada satu waktu.
 
@@ -112,9 +123,10 @@ Perilaku minimum yang diuji:
 7. update mengganti entry atau melempar `notFound`;
 8. delete menghapus entry atau melempar `notFound`;
 9. search title/body tidak membedakan kapital dan diakritik;
-10. search menerapkan rentang waktu dan satu emotion;
-11. kombinasi filter memakai AND;
-12. criteria kosong sama dengan daftar normal.
+10. query `nil`, kosong, atau whitespace-only tidak mengaktifkan filter text;
+11. search menerapkan rentang waktu dan satu emotion;
+12. kombinasi filter memakai AND;
+13. criteria kosong sama dengan daftar normal.
 
 Pada JY-202, behavior repository yang sama diuji kembali terhadap `SwiftDataJournalRepository` menggunakan store in-memory. JY-201 tidak mengklaim SwiftData bekerja hanya karena fake lulus.
 

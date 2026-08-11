@@ -2,7 +2,7 @@
 
 > **Prasyarat wajib:** baca `Journaly/Docs/AGENTS.md` sebelum membaca atau mengubah status di sini.
 
-Dokumen ini adalah satu sumber kebenaran untuk status implementasi. Terakhir disusun: 2 Agustus 2026.
+Dokumen ini adalah satu sumber kebenaran untuk status implementasi. Terakhir diperbarui: 12 Agustus 2026.
 
 ## 1. Aturan pembaruan
 
@@ -21,7 +21,7 @@ Dokumen ini adalah satu sumber kebenaran untuk status implementasi. Terakhir dis
 
 | Area | Status | Completion gate | Evidence terakhir |
 |---|---|---|---|
-| R0 — Product/engineering foundation | NOT STARTED | [ ] | Belum dicatat |
+| R0 — Product/engineering foundation | IN PROGRESS | [ ] | JY-200 build/test dan merge ke `dev` dikonfirmasi pengguna; JY-201 aktif |
 | Kuning — Core Journal | NOT STARTED | [ ] | Belum dicatat |
 | Hijau — Goal & Progress | NOT STARTED | [ ] | Belum dicatat |
 | Putih — Guided Reflection | NOT STARTED | [ ] | Belum dicatat |
@@ -41,7 +41,7 @@ Catatan: project Xcode dan folder awal tersedia, tetapi belum ada evidence yang 
 - [ ] JY-100 project settings/build baseline tervalidasi.
 - [ ] JY-101 composition root dan struktur feature-first terimplementasi.
 - [ ] JY-102 resources/privacy baseline terimplementasi.
-- [ ] JY-200 domain model dan invariant diuji.
+- [x] JY-200 domain model dan invariant diuji.
 - [ ] JY-201 repository contract dan fake diuji.
 - [ ] JY-202 SwiftData store, migration, dan integration test lulus.
 - [ ] R0 build/test/privacy evidence lengkap.
@@ -135,7 +135,8 @@ Tambahkan satu baris per verifikasi. Jangan menghapus kegagalan lama; tambahkan 
 
 | Tanggal | ID | Environment | Build/test/manual scenario | Hasil | Referensi/notes |
 |---|---|---|---|---|---|
-| — | — | — | Belum ada evidence implementasi | — | — |
+| 10–11 Agustus 2026 | JY-200 | Xcode; Swift Testing 1902; `arm64-apple-ios13.0-simulator` | Pengguna menjalankan suite domain dan seluruh unit test | LULUS — 18 test dalam 5 suite; 11 behavior `JournalEntryTests` lulus | Output dan screenshot diberikan pengguna; branch JY-200 kemudian dikonfirmasi sudah di-merge ke `dev` |
+| 11 Agustus 2026 | JY-200 | Xcode, destination iPhone 17 | Pengguna menjalankan build app target | BUILD SUCCEEDED | Screenshot Xcode diberikan pengguna |
 
 ## 8. Known issues dan blocker
 

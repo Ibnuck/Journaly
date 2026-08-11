@@ -2,7 +2,7 @@
   "$schema": "./skills.schema.json",
   "schemaVersion": 1,
   "project": "Journaly",
-  "currentStage": "design-intake",
+  "currentStage": "implementation-jy-201",
   "defaultAgentCount": 1,
   "designBatch": {
     "completionTrigger": "DESAIN MVP 1 SUDAH SELESAI SEMUA",

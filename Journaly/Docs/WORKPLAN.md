@@ -73,9 +73,9 @@ Tujuan: menghilangkan ambiguitas yang memengaruhi model data dan editor.
 Putuskan:
 
 - Entri memiliki title opsional yang terpisah dari body; body tetap area menulis utama dan title kosong valid.
-- Definisi one-line: satu kalimat, satu newline, atau batas karakter tertentu.
+- One-line menyimpan body tanpa title, membatasi maksimum `250` karakter yang dipersepsikan pengguna (`String.count`), tidak menerima newline sebagai isi tersimpan, dan UI menampilkan penghitung `jumlah/250`.
 - Daftar awal mood dan apakah dapat memilih lebih dari satu.
-- Perilaku timer lima menit: memilih mode langsung memulai timer tanpa ready state; deadline memicu save otomatis dan editor menutup hanya setelah save berhasil, tanpa completed screen. Save failure mempertahankan tulisan dan menawarkan retry.
+- Perilaku timer lima menit: memilih mode langsung memulai timer tanpa ready state; pengguna boleh memilih Selesai/Simpan lebih awal dan `endedAt` mencatat waktu aktual. Jika tidak diselesaikan lebih awal, deadline memicu save otomatis dan editor menutup hanya setelah save berhasil, tanpa completed screen. Save failure mempertahankan tulisan dan menawarkan retry.
 - Perilaku draft/autosave.
 - Mode awal default `Tanyakan setiap kali`; Settings kelak dapat memilih Standard, Satu Baris, atau 5 Menit untuk create flow berikutnya.
 - Pilihan filter tanggal sederhana serta batas jumlah/retention riwayat pencarian lokal.
@@ -189,6 +189,7 @@ Operasi minimum:
 - Memperbarui entry; ID yang tidak tersedia ditolak dengan `notFound`.
 - Menghapus berdasarkan `UUID`; ID yang tidak tersedia ditolak dengan `notFound`.
 - Mencari entry berdasarkan `JournalSearchCriteria` yang membawa text query opsional, rentang waktu setengah terbuka, dan paling banyak satu `Emotion` opsional.
+- Criteria memakai `query`, `createdAtRange`, dan `emotion` opsional dengan default `nil`; query `nil`, kosong, atau whitespace-only berarti filter text tidak aktif.
 - Gabungkan seluruh filter aktif dengan AND. Criteria kosong sama dengan mengambil seluruh entry.
 - Representasikan kegagalan secara eksplisit melalui `JournalRepositoryError`: `duplicateEntry`, `notFound`, `readFailed`, `createFailed`, `updateFailed`, dan `deleteFailed`.
 - Tambahkan fake berbasis memory pada test target; jangan memasukkan SwiftData atau tipe SwiftUI pada JY-201.
@@ -198,9 +199,9 @@ Acceptance criteria:
 - Contract memakai tipe domain.
 - Error persistence direpresentasikan secara eksplisit.
 - Tidak ada tipe SwiftUI di repository.
-- `JournalEntry`, `EntryKind`, `Emotion`, `TimedSession`, search criteria, error, dan nilai lain yang melintasi concurrency boundary memenuhi kebutuhan `Sendable` Swift 6.
+- `JournalRepository`, `JournalEntry`, `EntryKind`, `Emotion`, `TimedSession`, search criteria, error, dan nilai lain yang melintasi concurrency boundary memenuhi kebutuhan `Sendable` Swift 6.
 - Fake diuji untuk empty state, create/fetch order, duplicate ID, find optional, update/delete success dan `notFound`, serta kombinasi text/date/emotion search.
-- Text matching pada fake tidak peka kapital atau diakritik dan tidak mengubah teks asli.
+- Text matching pada fake tidak peka kapital atau diakritik, menganggap query kosong/whitespace-only sebagai filter nonaktif, dan tidak mengubah teks asli.
 - Rincian desain yang disetujui berada pada `JY_201_REPOSITORY_CONTRACT.md`.
 
 ### JY-202 — Implementasikan SwiftData store
@@ -336,12 +337,15 @@ Tujuan: menyediakan pencatatan sangat singkat sesuai definisi produk.
 Implementasi:
 
 - Terapkan aturan hasil JY-001 di domain dan UI.
+- Batasi body maksimum `250` karakter berbasis `String.count`, simpan tanpa title, dan tampilkan penghitung `jumlah/250` di area input.
+- Jangan memotong paste atau input berlebih secara diam-diam; pertahankan teks pengguna dan tampilkan batas/validasi yang dapat dipulihkan.
 - Jelaskan batasan kepada pengguna tanpa bahasa menghukum.
 - Paste, dictation, emoji, dan teks multibahasa harus ditangani dengan benar.
 
 Acceptance criteria:
 
 - Validasi tidak bergantung pada asumsi ASCII.
+- Tepat `250` karakter valid; karakter ke-251 tidak dapat disimpan sampai input kembali memenuhi batas.
 - Input yang melanggar aturan tidak menyebabkan kehilangan teks.
 - Entry tersimpan sebagai `oneLine` dan dapat diedit.
 - Unit test mencakup newline, whitespace, emoji, dan teks Indonesia.
@@ -357,6 +361,7 @@ Implementasi:
 - Inject time source/clock.
 - Hitung waktu tersisa dari start/deadline absolut.
 - Modelkan sesi running serta metadata ended/cancelled yang diperlukan. Jangan menambahkan ready atau paused state; metadata sesi berakhir bukan completed screen.
+- Sesi boleh berakhir lebih awal melalui tindakan eksplisit Selesai/Simpan; `endedAt` mencatat waktu aktual selama tidak mendahului `startedAt`.
 
 Acceptance criteria:
 
@@ -372,6 +377,7 @@ Implementasi:
 
 - Gunakan visual timer yang dapat diakses.
 - Mulai timer segera setelah pengguna memilih mode lima menit; jangan tampilkan ready state.
+- Sediakan tindakan Selesai/Simpan agar pengguna dapat mengakhiri dan menyimpan sesi sebelum deadline.
 - Tangani app background/foreground dengan menghitung ulang deadline.
 - Saat deadline tercapai, lakukan save otomatis dan tutup editor hanya setelah save berhasil; jangan tampilkan completed screen.
 - Jika save gagal, pertahankan seluruh isi di editor dan tawarkan retry. Isi juga tidak boleh hilang ketika app berpindah lifecycle state.

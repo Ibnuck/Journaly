@@ -453,7 +453,7 @@ Nama component/layer yang disarankan:
 - Seluruh card menjadi satu target buka yang jelas. Chevron bersifat affordance, bukan target terpisah.
 - Search dan Settings tidak boleh terlihat enabled tetapi tidak melakukan apa pun. Jika keduanya ditunda dari MVP 1, sembunyikan sampai berfungsi; alternatif disabled hanya boleh dipakai bila state unavailable memang perlu dijelaskan.
 
-Keputusan scope Search/Settings masih terbuka karena instruksi terakhir pengguna menundanya, sedangkan `CODEX_CONTEXT.md`, `WORKPLAN.md`, dan guide kuning saat ini memasukkannya dalam scope kuning. Jangan mengubah roadmap atau membangun dead controls sebelum konflik ini diputuskan eksplisit.
+Search dan Settings tetap termasuk scope kuning pada JY-303 dan JY-702. Keduanya tidak harus aktif pada implementasi Journal List awal; sembunyikan control sampai destination terkait benar-benar berfungsi agar tidak membuat dead control.
 
 ## 13. Screen 04 — Choose Writing Mode
 
@@ -499,6 +499,7 @@ Margin konten dasar mengikuti `20 pt`. Metadata berada dalam flow di atas editor
 - Perubahan ukuran timer tidak boleh menutupi teks atau menghasilkan layout jump yang membingungkan. Hormati Reduce Motion.
 - Label aksesibilitas mengumumkan sisa waktu secara bermakna dan tidak membacakan setiap detik secara mengganggu.
 - Saat mencapai `00:00`, timer memicu save otomatis. Setelah save berhasil, editor langsung menutup dan kembali ke Journal List tanpa completed screen.
+- Pengguna boleh menekan Selesai/Simpan sebelum `00:00`; sesi mencatat `endedAt` aktual lalu menjalankan alur save yang sama.
 - Jika deadline terlewati ketika aplikasi berada di background, hitung ulang saat aktif dan jalankan alur save yang sama.
 - Jika save gagal, jangan menutup editor atau membuang tulisan; pertahankan seluruh input dan tampilkan retry yang jelas.
 - State yang wajib direview kemudian: running, background-resumed, auto-saving, save-failed, cancelled, dan keyboard visible.
@@ -508,6 +509,9 @@ Margin konten dasar mengikuti `20 pt`. Metadata berada dalam flow di atas editor
 - Judul screen tetap `Catatan Baru`; prompt utama `Satu kalimat untuk hari ini`.
 - Supporting copy: `Cukup satu kalimat; tidak perlu sempurna.`
 - Input dapat membungkus menjadi lebih dari satu baris visual pada Dynamic Type. Batas produk adalah satu kalimat/entry singkat, bukan tinggi satu baris pixel.
+- Body maksimum `250` karakter yang dipersepsikan pengguna (`String.count`) dan tidak memiliki title.
+- Tampilkan penghitung `jumlah/250` pada tepi bawah area input seperti contoh Sketch; penghitung membantu orientasi dan bukan pesan kesalahan.
+- Tepat `250` karakter masih valid. Input karakter ke-251 harus menghasilkan state batas yang dapat dipulihkan; jangan memotong paste atau teks pengguna secara diam-diam.
 - Jangan memakai fixed height yang memotong teks. Pertumbuhan field memiliki batas wajar lalu scroll bila diperlukan.
 - Mood tetap opsional dan ditempatkan konsisten dengan mode lain.
 
@@ -576,7 +580,7 @@ Jangan membangun card alert, dimming overlay, atau button background manual. Sis
 - [x] Hierarchy, destructive flow, mood overlay, keyboard, dan timer diaudit.
 - [ ] Pengguna menerapkan correction list ke Sketch.
 - [ ] Taxonomy/warna mood final disetujui.
-- [ ] Konflik scope Search/Settings diputuskan dan dokumen scope disinkronkan.
+- [x] Search/Settings tetap berada pada scope kuning dan diaktifkan hanya setelah destination terkait berfungsi.
 - [ ] Dark mode, Dynamic Type, localization, VoiceOver, dan contrast diuji pada hasil implementasi.
 - [ ] Screenshot/export final setelah koreksi disimpan sebagai design evidence stabil.
 
