@@ -16,6 +16,13 @@ Seluruh fase pada dokumen ini adalah silabus teknis. Agent wajib mengubah setiap
 
 Jika Codex menemukan keputusan produk terbuka yang mengubah UX atau data model, Codex harus berhenti pada bagian tersebut dan meminta keputusan pengguna. Codex tetap boleh menyelesaikan bagian lain yang tidak bergantung pada keputusan itu.
 
+## Checkpoint Git antar-ID
+
+- Setelah satu ID implementasi memenuhi acceptance criteria dan bukti verifikasi relevan tersedia, selesaikan alur `review changes → stage → commit → push → pull request ke dev` sebelum memulai ID berikutnya.
+- Gunakan antarmuka Source Control Xcode sebagai jalur utama karena pengguna bekerja melalui Xcode. Terminal hanya menjadi alternatif atas permintaan pengguna atau ketika operasi tidak tersedia dengan jelas di Xcode.
+- Semua perubahan boleh dipilih/stage sekaligus bila daftar file dan diff sudah diperiksa serta seluruhnya termasuk satu scope. Jangan memakai `Stage All` untuk memasukkan perubahan lain yang tidak terkait.
+- Setelah pull request diterima ke `dev`, perbarui local `dev`, lalu buat branch `feature/<id>-<scope>` berikutnya dari `dev` tersebut. Stacked branch/PR hanya dipakai bila pengguna sengaja memilih workflow itu dan memahami konsekuensinya.
+
 ## Jalur pembelajaran pendukung
 
 Jalur berikut berjalan berdampingan dengan ID implementasi dan tidak mengubah status fitur menjadi selesai. Detail materinya berada pada `LEARNING_WORKFLOW.md` bagian “Kurikulum pembelajaran end-to-end”.

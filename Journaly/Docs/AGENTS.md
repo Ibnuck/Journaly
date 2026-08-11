@@ -36,6 +36,8 @@ Agent tidak wajib memuat semua guide warna untuk tugas kecil. Setelah item 1–8
 - Agent boleh membaca kode dalam scope untuk review, tetapi perbaikannya harus dilakukan pengguna.
 - Agent hanya boleh mengubah dokumentasi bila pengguna memintanya secara eksplisit.
 - Git, build, test, simulator, archive, dan preview memerlukan izin eksplisit pengguna sebelum dijalankan.
+- Untuk Git sehari-hari, bimbing pengguna melalui antarmuka Source Control Xcode sebagai jalur utama. Berikan command Terminal hanya jika diminta pengguna atau operasi yang diperlukan tidak tersedia dengan jelas melalui Xcode.
+- Setelah satu ID implementasi memenuhi acceptance criteria dan memiliki bukti verifikasi yang diwajibkan, berhenti sebelum ID berikutnya untuk checkpoint Git `review changes → stage → commit → push → pull request`. Pengguna boleh memilih/stage semua perubahan sekaligus bila seluruh daftar file sudah diperiksa dan memang berada dalam satu scope; jangan memasukkan perubahan lain secara buta.
 
 ## 3. Prioritas ketika dokumen berbeda
 
