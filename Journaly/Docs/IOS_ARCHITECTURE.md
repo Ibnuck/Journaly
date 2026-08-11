@@ -161,7 +161,7 @@ Papan `Unified/` adalah arah visual kanonis setelah harmonisasi, tetapi tetap bu
 - Hasil Search membuka Journal Detail yang sama dengan item dari Journal List.
 - Tombol ellipsis tidak digunakan pada Journal List fase kuning agar makna navigasi tidak ambigu.
 - Tombol ellipsis hanya boleh digunakan di Journal Detail untuk action milik satu entry, yaitu Edit dan Delete; tindakan destructive tetap meminta konfirmasi.
-- Editor Standard tidak mewajibkan judul, jumlah kata, atau mood. One Line membatasi body maksimal 250 karakter dan menampilkan penghitung `jumlah/250` tanpa memotong kelebihan input diam-diam. Memilih Five Minute langsung memulai timer; pengguna boleh menyimpan/menyelesaikan lebih awal, sedangkan deadline memicu save otomatis bila sesi masih berjalan. Editor menutup hanya setelah save berhasil. Save failure mempertahankan seluruh tulisan dan menawarkan retry.
+- Editor Standar tidak mewajibkan judul, jumlah kata, atau mood. Mode Satu Kalimat membatasi body maksimal 250 karakter dan menampilkan penghitung `jumlah/250` tanpa memotong kelebihan input diam-diam. Memilih 5 Menit langsung memulai timer; pengguna boleh menyimpan/menyelesaikan lebih awal, sedangkan deadline memicu save otomatis bila sesi masih berjalan. Editor menutup hanya setelah save berhasil. Save failure mempertahankan seluruh tulisan dan menawarkan retry.
 - Kegagalan save harus mempertahankan seluruh tulisan di editor, menyatakan bahwa save belum berhasil, dan menawarkan retry. Keluar dari dirty editor memerlukan konfirmasi discard.
 
 ### Kebijakan asset dan resource

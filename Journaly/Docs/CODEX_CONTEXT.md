@@ -22,7 +22,7 @@ Jika dokumen bertentangan, ikuti urutan prioritas di atas setelah `AGENTS.md`, l
 
 Journaly adalah aplikasi journaling personal untuk iPhone. Aplikasi akan dibuat dengan Swift dan mayoritas elemen native Apple. Tujuan produk adalah membuat journaling terasa menyenangkan, ringan, fleksibel, privat, dan mudah dimulai.
 
-Journaly masih berada pada tahap dokumentasi, riset, ideation, dan scaffolding. Project Xcode serta struktur folder feature-first sudah tersedia, tetapi keberadaannya tidak berarti fitur aplikasi telah diimplementasikan atau milestone telah selesai.
+Journaly berada pada tahap implementasi fondasi awal: JY-200 sudah terverifikasi dan JY-201 sedang aktif, sementara fitur aplikasi kuning belum dimulai. Dokumentasi, riset, project Xcode, dan struktur folder feature-first sudah tersedia, tetapi keberadaannya tidak berarti milestone fondasi atau fitur aplikasi telah selesai.
 
 Foundation model/LLM merupakan arah jangka panjang, bukan bagian dari implementasi pertama. Keputusan teknologi masa depan sudah ditetapkan: gunakan **Apple Foundation Models framework dengan model on-device**. Isi jurnal tidak boleh dikirim ke model cloud sebagai fallback.
 
@@ -118,8 +118,7 @@ Warna berikut berasal dari peta ideation dan mewakili kelompok fitur. Semua nama
 - Mayoritas metode tersebut menggunakan editor jurnal biasa.
 - Mood journaling berarti entri biasa yang dapat diberi label emosi secara opsional.
 - 5-minute journal memiliki timer lima menit.
-- One-line-a-day menyimpan body tanpa title, tidak menerima newline sebagai isi tersimpan, dan membatasi maksimum `250` karakter yang dipersepsikan pengguna (`String.count`). UI menampilkan penghitung `jumlah/250`.
-- One-line-a-day membatasi tulisan menjadi satu kalimat/entry singkat maksimal 250 karakter. Kalimat disimpan sebagai `body`, `title` tetap `nil`, dan daftar memakai body sebagai identitas utama tanpa membuat judul sintetis. UI menampilkan penghitung seperti `0/250`; input yang melewati batas tidak boleh dipotong atau hilang secara diam-diam.
+- One-line-a-day membatasi tulisan menjadi satu kalimat/entry singkat maksimal `250` karakter yang dipersepsikan pengguna (`String.count`). Kalimat disimpan sebagai `body`, `title` tetap `nil`, dan daftar memakai body sebagai identitas utama tanpa membuat judul sintetis. UI menampilkan penghitung `jumlah/250`; newline tidak menjadi isi tersimpan dan input yang melewati batas tidak boleh dipotong atau hilang secara diam-diam.
 - Pencarian lokal membantu menemukan kembali jurnal berdasarkan teks, judul bila tersedia, tanggal, dan mood tanpa AI atau jaringan.
 - Tidak memakai prompt dan tidak memakai LLM pada tahap pertama.
 
@@ -166,15 +165,13 @@ Implementasi pertama hanya menyelesaikan fondasi kelompok kuning. Targetnya buka
 - Penyimpanan lokal pada perangkat.
 - Membuat, melihat, mengedit, dan menghapus entri jurnal.
 - Daftar entri yang diurutkan dari terbaru.
-- Pencarian lokal berdasarkan isi jurnal dan judul bila keputusan produk menyediakan judul, dengan hasil terbaru lebih dulu.
+- Pencarian lokal berdasarkan isi jurnal dan optional title ketika tersedia, dengan hasil terbaru lebih dulu.
 - Filter pencarian sederhana berdasarkan tanggal dan label mood, serta riwayat pencarian lokal yang dapat dihapus pengguna.
 - Halaman Pengaturan sederhana untuk app lock, waktu kunci kembali, mode menulis awal, pengelolaan riwayat pencarian, informasi penyimpanan lokal, privasi, dan versi aplikasi.
 - Jurnal standar untuk free writing, expressive writing, reflective journaling, gratitude journaling, dan brain dump. Perbedaan istilah tersebut tidak perlu menciptakan editor terpisah pada tahap pertama.
 - Label mood/emosi yang opsional.
-- Mode one-line yang menjaga entri tetap singkat dengan batas `250` karakter dan penghitung yang terlihat.
-- Mode lima menit dimulai langsung setelah dipilih dan menghitung waktu dari deadline absolut agar tetap benar ketika aplikasi masuk background. Pengguna boleh menyelesaikan/menyimpan lebih awal; jika tidak, deadline menyimpan otomatis dan menutup editor setelah save berhasil.
-- Mode one-line maksimal 250 karakter yang menjaga entri tetap singkat dan menampilkan penghitung karakter.
-- Mode lima menit dimulai langsung setelah dipilih dan menghitung waktu dari deadline absolut agar tetap benar ketika aplikasi masuk background. Pengguna boleh menyelesaikan sesi lebih awal melalui tindakan Simpan/Selesai; jika tidak, deadline menyimpan otomatis. Editor menutup hanya setelah save berhasil.
+- Mode one-line yang menyimpan body tanpa title, membatasi entry maksimal `250` karakter, dan menampilkan penghitung `jumlah/250` tanpa memotong input berlebih secara diam-diam.
+- Mode lima menit dimulai langsung setelah dipilih dan menghitung waktu dari deadline absolut agar tetap benar ketika aplikasi masuk background. Pengguna boleh menyelesaikan sesi lebih awal melalui tindakan Simpan/Selesai; jika tidak, deadline menyimpan otomatis. Kedua jalur hanya menutup editor setelah save berhasil.
 - Kemampuan membaca kembali entri secara manual.
 - Privasi dasar: local-first, tidak mencatat isi jurnal ke log, dan opsi pengunci aplikasi menggunakan autentikasi perangkat sebelum rilis publik.
 - Empty state, error state, Dynamic Type, VoiceOver dasar, dark mode, serta pengujian alur kritis.
@@ -207,7 +204,6 @@ Jangan menambahkan item out-of-scope hanya karena mudah dilakukan atau tersedia 
 5. Pengguna memilih cara menulis: standar, one-line, atau lima menit.
 6. Jika memilih lima menit, editor terbuka dengan timer langsung berjalan tanpa ready state.
 7. Pengguna dapat memilih mood, tetapi boleh melewatinya.
-8. Pengguna menulis. Pada mode lima menit, pengguna boleh menyelesaikan/menyimpan lebih awal; jika tidak, deadline memicu save otomatis. Editor baru menutup dan kembali ke daftar setelah save berhasil.
 8. Pengguna menulis. Pada mode lima menit, pengguna boleh memilih Simpan/Selesai sebelum deadline; jika tidak, deadline memicu save otomatis. Kedua jalur hanya menutup editor dan kembali ke daftar setelah save berhasil.
 9. Jika save otomatis gagal, editor tetap terbuka, seluruh tulisan dipertahankan, dan pengguna mendapat tindakan retry.
 10. Jika title dan body sama-sama kosong/whitespace ketika pengguna memilih Simpan/Selesai atau saat deadline, editor menutup tanpa membuat entry kosong.
@@ -307,7 +303,7 @@ About versi LLM dibuat paling akhir setelah fitur kuning selesai. Jangan menyama
 - Deployment target final; rekomendasi teknis awal adalah iOS 17 atau lebih baru.
 - Representasi visual serta localized display label untuk lima Emotion yang sudah ditetapkan.
 - Label final untuk “About Us” manual.
-- Copy placeholder serta aturan tampilan cuplikan ketika title Standard kosong; domain sudah memutuskan title Standard opsional dan One Line tidak memiliki title.
+- Copy placeholder serta aturan tampilan cuplikan ketika title mode Standar kosong; domain sudah memutuskan title Standar opsional dan mode Satu Kalimat tidak memiliki title.
 - Perilaku draft/autosave yang diinginkan pengguna.
 - Batas jumlah/retention riwayat pencarian dan pilihan filter tanggal sederhana yang tampil pada versi pertama.
 - Bahasa peluncuran pertama: Indonesia saja atau Indonesia dan Inggris.
@@ -343,8 +339,7 @@ Keputusan UI/navigation kuning yang sudah final:
 - Empty state dan populated Journal List memakai shell yang sama: judul `Jurnal`, tombol Search, tombol Settings, serta satu tombol compose berbentuk pensil hijau.
 - Search dibuka oleh ikon `magnifyingglass`, Settings oleh `gearshape`, compose membuka pemilih mode menulis, dan item jurnal maupun hasil Search membuka Journal Detail yang sama.
 - Journal List fase kuning tidak memakai tombol ellipsis. Search tidak menampilkan tombol compose, dan Search serta Settings selalu menyediakan jalur kembali yang jelas.
-- Ellipsis hanya digunakan pada Journal Detail untuk action entry-specific berupa Edit dan Delete. Editor menjaga tulisan saat save gagal dan meminta konfirmasi sebelum membuang perubahan. Mode lima menit boleh disimpan lebih awal; bila tetap berjalan sampai deadline, aplikasi melakukan save otomatis dan baru menutup editor setelah save berhasil.
-- Ellipsis hanya digunakan pada Journal Detail untuk action entry-specific berupa Edit dan Delete. Editor menjaga tulisan saat save gagal dan meminta konfirmasi sebelum membuang perubahan. Khusus mode lima menit, deadline memicu save otomatis; editor hanya menutup setelah save berhasil dan tidak menghapus entry secara otomatis.
+- Ellipsis hanya digunakan pada Journal Detail untuk action entry-specific berupa Edit dan Delete. Editor menjaga tulisan saat save gagal dan meminta konfirmasi sebelum membuang perubahan. Mode lima menit boleh disimpan lebih awal; bila tetap berjalan sampai deadline, aplikasi melakukan save otomatis. Kedua jalur baru menutup editor setelah save berhasil, tanpa completed screen atau penghapusan entry otomatis.
 - Gambar generatif hanya memberi arah visual. Dokumen Markdown dan review desain Sketch menjadi sumber keputusan perilaku, copy, aksesibilitas, dan kelayakan implementasi.
 
 Keputusan proses belajar yang sudah final:
@@ -359,7 +354,7 @@ Keputusan proses belajar yang sudah final:
 Keputusan pencarian lokal yang sudah final:
 
 - Pencarian dasar termasuk scope kuning sebagai `JY-303` dan berjalan sepenuhnya lokal tanpa AI atau network.
-- Text query mencari body jurnal dan judul hanya jika keputusan produk kelak menyediakan judul.
+- Text query mencari body jurnal dan optional title ketika tersedia.
 - Pencarian tidak peka huruf besar-kecil/diakritik dan hasil tetap diurutkan terbaru lebih dulu.
 - Filter sederhana mencakup tanggal dan satu label mood aktif. Kombinasi text + tanggal + mood diperbolehkan tanpa query builder kompleks; multi-mood filter dapat dievaluasi kemudian.
 - Riwayat berisi query yang benar-benar dikirim, disimpan lokal, ditampilkan terbaru lebih dulu, dan dapat dihapus satu per satu atau seluruhnya.
@@ -374,7 +369,7 @@ Keputusan Pengaturan dan app lock yang sudah final:
 - Mengaktifkan dan menonaktifkan lock sama-sama memerlukan autentikasi yang berhasil; cancel/failure tidak boleh mengubah preference.
 - Pilihan relock adalah Segera, 1 menit, 5 menit, dan 15 menit; default ketika pertama aktif adalah Segera.
 - Snapshot/app-switcher shielding selalu melindungi tampilan sensitif ketika aplikasi inactive dan tidak menjadi toggle pengguna.
-- Mode awal default `Tanyakan setiap kali`; pengguna dapat memilih Standard, Satu Baris, atau 5 Menit tanpa mengubah entry lama.
+- Mode awal default `Tanyakan setiap kali`; pengguna dapat memilih Standar, Satu Kalimat, atau 5 Menit tanpa mengubah entry lama.
 - Settings menyediakan penghapusan history pencarian, informasi penyimpanan lokal/privasi, Tentang Aplikasi, serta version/build.
 - Light/dark mode dan Dynamic Type mengikuti sistem. Versi kuning tidak menyediakan theme/font picker manual.
 - App lock adalah access barrier, bukan klaim enkripsi SwiftData/database.

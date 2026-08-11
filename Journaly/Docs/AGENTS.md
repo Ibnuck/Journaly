@@ -36,11 +36,10 @@ Agent tidak wajib memuat semua guide warna untuk tugas kecil. Setelah item 1–8
 - Agent boleh membaca kode dalam scope untuk review, tetapi perbaikannya harus dilakukan pengguna.
 - Agent hanya boleh mengubah dokumentasi bila pengguna memintanya secara eksplisit.
 - Git, build, test, simulator, archive, dan preview memerlukan izin eksplisit pengguna sebelum dijalankan.
-- Untuk Git sehari-hari, bimbing pengguna melalui antarmuka Source Control Xcode. Semua perubahan dalam satu scope boleh dipilih/stage sekaligus setelah daftar file diperiksa.
-- Pull request hanya dibuat setelah **keseluruhan ID implementasi aktif** selesai dan terverifikasi, sebelum ID berikutnya dimulai. Persetujuan desain/specification, dokumentasi antara, atau satu micro-step belum menyelesaikan ID dan tidak mewajibkan pull request; commit antara tetap boleh dibuat pada branch aktif.
-- Perlakukan konfirmasi pengguna tentang commit, push, merge, pull request, branch, build, atau test sebagai fakta. Jangan meminta tindakan yang sama diulang. Jika inspeksi lokal berbeda, jelaskan ketidaksesuaian state dan diagnosis kemungkinan penyebabnya tanpa mengasumsikan pengguna belum melakukan tindakan tersebut.
 - Untuk Git sehari-hari, bimbing pengguna melalui antarmuka Source Control Xcode sebagai jalur utama. Berikan command Terminal hanya jika diminta pengguna atau operasi yang diperlukan tidak tersedia dengan jelas melalui Xcode.
-- Setelah satu ID implementasi memenuhi acceptance criteria dan memiliki bukti verifikasi yang diwajibkan, berhenti sebelum ID berikutnya untuk checkpoint Git `review changes → stage → commit → push → pull request`. Pengguna boleh memilih/stage semua perubahan sekaligus bila seluruh daftar file sudah diperiksa dan memang berada dalam satu scope; jangan memasukkan perubahan lain secara buta.
+- Pull request hanya dibuat setelah **keseluruhan ID implementasi aktif** memenuhi acceptance criteria dan memiliki bukti verifikasi yang diwajibkan, sebelum ID berikutnya dimulai. Persetujuan desain/specification, dokumentasi antara, atau satu micro-step belum menyelesaikan ID dan tidak mewajibkan pull request; commit antara tetap boleh dibuat pada branch aktif.
+- Pengguna boleh memilih/stage semua perubahan sekaligus bila seluruh daftar file dan diff sudah diperiksa serta memang berada dalam satu scope; jangan memasukkan perubahan lain secara buta.
+- Perlakukan konfirmasi pengguna tentang commit, push, merge, pull request, branch, build, atau test sebagai fakta. Jangan meminta tindakan yang sama diulang. Jika inspeksi lokal berbeda, jelaskan ketidaksesuaian state dan diagnosis kemungkinan penyebabnya tanpa mengasumsikan pengguna belum melakukan tindakan tersebut.
 
 ## 3. Prioritas ketika dokumen berbeda
 

@@ -53,11 +53,10 @@ Success signals yang layak divalidasi:
 
 1. Editor memakai navigation shell yang konsisten: keluar/kembali di kiri, konteks `Catatan Baru` atau `Edit Catatan` di tengah, dan `Simpan` di kanan.
 2. Standard menyediakan area menulis utama tanpa judul, jumlah kata, atau mood wajib. Mood tetap metadata opsional yang dapat dipilih, diganti, atau dihapus.
-3. One Line menjelaskan batas `250` karakter tanpa copy yang menghakimi dan menampilkan penghitung `jumlah/250`. Memilih Five Minute langsung membuka editor dengan countdown berjalan; pengguna boleh menyimpan lebih awal, sedangkan deadline menyimpan otomatis dan menutup editor hanya setelah save berhasil.
-3. One Line menjelaskan batas satu kalimat maksimal 250 karakter tanpa copy yang menghakimi, memakai satu input body tanpa title, menampilkan penghitung `jumlah/250`, dan menyimpan kalimat sebagai body dengan title `nil`. Memilih Five Minute langsung membuka editor dengan countdown berjalan; pengguna boleh menyimpan/menyelesaikan lebih awal, sedangkan deadline menyimpan otomatis bila sesi masih berjalan. Editor menutup hanya setelah save berhasil.
+3. Mode `Satu Kalimat` menjelaskan batas maksimal `250` karakter tanpa copy yang menghakimi, memakai satu input body tanpa title, menampilkan penghitung `jumlah/250`, dan menyimpan kalimat sebagai body dengan title `nil`. Memilih `5 Menit` langsung membuka editor dengan countdown berjalan; pengguna boleh menyimpan/menyelesaikan lebih awal, sedangkan deadline menyimpan otomatis bila sesi masih berjalan. Editor menutup hanya setelah save berhasil.
 4. Journal Detail adalah read-only presentation yang sama ketika dibuka dari Journal List maupun Search. Ellipsis diizinkan hanya di Detail untuk action entry-specific `Edit Catatan` dan `Hapus Catatan`.
 5. Dirty editor meminta konfirmasi sebelum perubahan dibuang. Save failure mempertahankan seluruh teks, menyatakan bahwa catatan belum tersimpan, dan menawarkan retry.
-6. Judul sintetis pada papan desain hanyalah contoh presentasi dan tidak disimpan. Standard/Five Minute memakai optional title terpisah; One Line menyimpan kalimat sebagai body dengan title `nil`; daftar memakai cuplikan body ketika title tidak tersedia.
+6. Judul sintetis pada papan desain hanyalah contoh presentasi dan tidak disimpan. Standar/5 Menit memakai optional title terpisah; Satu Kalimat menyimpan kalimat sebagai body dengan title `nil`; daftar memakai cuplikan body ketika title tidak tersedia.
 
 ### Standard
 
@@ -68,15 +67,12 @@ Success signals yang layak divalidasi:
 5. Tulis tanpa judul/jumlah kata wajib.
 6. Simpan; entry tampil paling baru.
 
-### One-line
+### Satu Kalimat (`oneLine`)
 
-1. Pilih One Line.
-2. UI menjelaskan maksimum `250` karakter dan menampilkan penghitung `jumlah/250` tanpa memberi rasa gagal.
-3. Entry menyimpan body tanpa title. Newline tidak diterima sebagai isi tersimpan; paste/input berlebih tidak dipotong diam-diam.
-4. Pengguna dapat menyimpan, mengedit, atau mengubah mode hanya jika keputusan UX mengizinkan.
-2. UI menjelaskan batas singkat tanpa memberi rasa gagal.
+1. Pilih Satu Kalimat.
+2. UI menjelaskan batas satu kalimat maksimal `250` karakter tanpa memberi rasa gagal.
 3. Pengguna menulis pada satu input body tanpa field title dan melihat penghitung `jumlah/250`.
-4. Batas maksimum adalah 250 karakter yang dirasakan pengguna. Paste/newline dinormalisasi sesuai aturan domain tanpa menghilangkan atau memotong teks secara diam-diam.
+4. Newline tidak diterima sebagai isi tersimpan. Paste, newline, atau input berlebih harus menghasilkan state yang dapat diperbaiki tanpa memotong atau menghilangkan teks secara diam-diam.
 5. Entry menyimpan kalimat sebagai body, title `nil`, dan tampil pada daftar dengan body sebagai identitas utama.
 6. Pengguna dapat menyimpan, mengedit, atau mengubah mode hanya jika keputusan UX mengizinkan.
 
@@ -84,10 +80,6 @@ Success signals yang layak divalidasi:
 
 1. Pilih Five Minutes.
 2. Editor terbuka dan timer langsung berjalan tanpa ready state.
-3. Background/foreground menghitung ulang dari deadline.
-4. Pengguna boleh menekan Selesai/Simpan sebelum deadline; `endedAt` mencatat waktu aktual dan alur save normal dijalankan.
-5. Jika tidak diselesaikan lebih awal, saat deadline tercapai aplikasi menyimpan otomatis dan kembali ke daftar setelah save berhasil tanpa completed screen.
-6. Jika save gagal, editor tetap terbuka, tulisan dipertahankan, dan pengguna dapat mencoba lagi. Pengguna tetap dapat keluar sesuai discard policy yang disetujui.
 3. Pengguna boleh memilih Simpan/Selesai sebelum deadline; `endedAt` mencatat waktu aktual dan aplikasi kembali ke daftar setelah save berhasil.
 4. Background/foreground menghitung ulang dari deadline. Jika sesi masih berjalan saat deadline tercapai, aplikasi menyimpan otomatis dan kembali ke daftar setelah save berhasil tanpa completed screen.
 5. Jika title dan body sama-sama kosong/whitespace, editor menutup tanpa membuat entry kosong.
@@ -123,12 +115,9 @@ Success signals yang layak divalidasi:
 
 - ID, mode, dan mood memakai identifier stabil; user-facing copy tidak disimpan sebagai identity.
 - Body tidak boleh hilang karena trimming/normalization tersembunyi.
-- Empty/whitespace save behavior diputuskan di JY-001 dan diuji.
+- Entry hanya dapat disimpan bila minimal title atau body memiliki karakter non-whitespace; title whitespace-only diperlakukan sebagai `nil`.
 - `createdAt <= updatedAt`.
-- One-line tidak memiliki title, tidak menerima newline sebagai isi tersimpan, dan body maksimum `250` karakter berdasarkan `String.count`.
-- Timer state dihitung dari clock/deadline injectable, bukan jumlah tick UI.
-- One-line menyimpan maksimal 250 karakter sebagai body dan title `nil`; jangan menduplikasi body ke title atau membuat title berbasis tanggal. Penghitung memakai `jumlah/250`, dan input berlebih tidak dipotong diam-diam.
-- One-line tidak menerima karakter newline setelah normalisasi yang disetujui.
+- One-line menyimpan maksimal `250` karakter berdasarkan `String.count` sebagai body dan title `nil`; jangan menduplikasi body ke title atau membuat title berbasis tanggal. Newline tidak menjadi isi tersimpan, penghitung memakai `jumlah/250`, dan input berlebih tidak dipotong diam-diam.
 - Timer state dihitung dari clock/deadline injectable, bukan jumlah tick UI. `endedAt` boleh terjadi sebelum deadline melalui tindakan Simpan/Selesai yang eksplisit.
 - Repository error tidak boleh membuat UI mengklaim save berhasil.
 - Delete dan migration bersifat konsisten; tidak ada zombie entry.
@@ -210,9 +199,7 @@ Kerjakan acceptance criteria rinci pada `WORKPLAN.md`; tabel ini tidak mengganti
 
 ## 9. Keputusan terbuka
 
-- Draft/autosave/discard behavior untuk Standard dan One Line; mode Five Minute sudah diputuskan dapat disimpan lebih awal atau auto-save pada deadline dan hanya menutup setelah save berhasil.
-- Empty entry policy.
-- Draft/autosave/discard behavior untuk Standard dan One Line. Mode Five Minute sudah diputuskan dapat diselesaikan lebih awal melalui Simpan/Selesai atau auto-save pada deadline; kedua jalur hanya menutup setelah save berhasil.
+- Draft/autosave/discard behavior untuk Standar dan Satu Kalimat. Mode 5 Menit sudah diputuskan dapat diselesaikan lebih awal melalui Simpan/Selesai atau auto-save pada deadline; kedua jalur hanya menutup setelah save berhasil.
 - Copy validasi untuk percobaan save manual ketika title dan body kosong; aturan domainnya sudah ditetapkan tidak membuat entry kosong.
 - Apakah mode entry boleh diubah setelah entry dibuat; mode awal untuk entry baru sudah diputuskan default `Tanyakan setiap kali`.
 - Display label, icon/emoji, warna, dan localization untuk lima Emotion; raw identifier domain sudah ditetapkan.

@@ -568,7 +568,7 @@ Jangan membangun card alert, dimming overlay, atau button background manual. Sis
 ## 20. Kontrak responsive dan accessibility tambahan
 
 - Uji layout pada iPhone lebih kecil/besar, keyboard visible/hidden, landscape bila didukung, serta Dynamic Type hingga accessibility sizes.
-- VoiceOver order editor: navigation → date → mood → optional title → body → save/error state.
+- VoiceOver order editor: navigation → date → mood → optional title ketika tersedia → body → save/error state.
 - Mood chip dibaca sebagai satu control, misalnya `Suasana, Senang, tombol`.
 - Timer memakai accessibility value yang stabil; perubahan tiap detik tidak boleh membanjiri announcement.
 - Native menu/dialog/alert mempertahankan focus order sistem.
