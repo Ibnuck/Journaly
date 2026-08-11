@@ -329,12 +329,16 @@ Journaly tidak hanya menjadi latihan menulis syntax Swift. Pengguna akan mempela
 - Mempelajari `git status` dan `git diff` sebelum mengubah riwayat.
 - Mempelajari repository initialization/clone hanya ketika lokasi dan tujuan remote sudah diputuskan.
 - Menambahkan perubahan secara selektif, membuat commit kecil, dan menulis commit message yang menjelaskan satu tujuan.
+- Antarmuka Source Control Xcode menjadi jalur utama pengguna untuk melihat perubahan, stage, commit, push, membuat/berpindah branch, dan pekerjaan Git normal lainnya. Command Terminal hanya diberikan ketika pengguna memintanya atau operasi tidak tersedia dengan jelas di Xcode.
+- Pengguna boleh memilih/stage seluruh perubahan sekaligus ketika daftar file dan diff sudah diperiksa serta semuanya termasuk satu scope. `Stage All` tidak boleh memasukkan perubahan lain secara buta.
+- Setelah **seluruh ID implementasi aktif** selesai dan bukti build/test/QA relevan tersedia, lakukan checkpoint `review changes → stage → commit → push → pull request ke dev` sebelum memulai ID berikutnya. Persetujuan desain/specification, penulisan Markdown, atau satu micro-step tidak memicu pull request; commit antara boleh dibuat di branch aktif.
+- Catat dan percayai tindakan Git/build/test yang sudah dikonfirmasi pengguna. Jangan mengulang instruksi yang sama. Jika inspeksi lokal berbeda, perlakukan itu sebagai ketidaksesuaian state yang perlu didiagnosis.
 - Memahami perbedaan commit, push, fetch, pull, merge, dan rebase sebelum menggunakan masing-masing.
 - Membuat serta berpindah branch, membaca history, dan memahami hubungan local branch dengan remote branch.
 - Menangani merge conflict satu bagian pada satu waktu tanpa menghapus pekerjaan secara membabi buta.
 - Mempelajari `.gitignore`, file yang aman dilacak, file lokal yang tidak boleh dibagikan, dan pemeriksaan secret/data pribadi.
 - Mempelajari pemulihan yang aman secara bertahap. Force push, history rewrite, reset destruktif, atau clean tidak boleh diajarkan sebagai shortcut dan memerlukan pemahaman risiko serta persetujuan eksplisit.
-- Pengguna mengetik dan menjalankan perintah Git. Agent menjelaskan tujuan, perubahan, risiko, output, verifikasi, dan recovery sebelum perintah dijalankan.
+- Pengguna menjalankan tindakan Git sendiri melalui Xcode atau Terminal yang dipilihnya. Agent menjelaskan tujuan, perubahan, risiko, hasil yang diharapkan, verifikasi, dan recovery sebelum tindakan dilakukan.
 
 ### 19.3 Xcode dan konfigurasi proyek
 

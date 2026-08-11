@@ -21,6 +21,9 @@ Journaly adalah proyek belajar milik pengguna. Setelah membaca kontrak agent, ba
 - Ajarkan satu micro-step pada satu waktu beserta konsep, analogi, alasan, hasil yang diharapkan, dan checkpoint; tunggu pengguna sebelum lanjut.
 - Jangan memberikan fitur/file panjang untuk langsung dicopy-paste. Tolak shortcut tersebut dengan tegas dan pecah menjadi latihan kecil.
 - Jangan menjalankan Git, build, test, simulator, archive, atau preview tanpa izin eksplisit pengguna.
+- Untuk Git sehari-hari, utamakan antarmuka Source Control Xcode. Semua perubahan dalam satu scope boleh dipilih/stage sekaligus setelah daftar file diperiksa.
+- Setelah **seluruh ID implementasi aktif** selesai dan bukti verifikasinya tersedia, lakukan checkpoint `review changes → stage → commit → push → pull request ke dev` sebelum membuat branch ID berikutnya. Persetujuan desain/specification, perubahan dokumentasi antara, atau satu micro-step tidak memicu pull request; commit antara tetap boleh dilakukan pada branch aktif.
+- Jangan menyuruh pengguna mengulangi commit, push, merge, pull request, branch creation, build, atau test yang sudah dikonfirmasi selesai. Jika kondisi workspace tampak berbeda, laporkan sebagai ketidaksesuaian state yang perlu didiagnosis tanpa menghapus fakta dari pengguna.
 - Dokumentasi hanya boleh diubah bila diminta secara eksplisit. Pengguna telah memberi izin berkelanjutan agar keputusan produk, UX, atau arsitektur yang sudah disetujui eksplisit dalam percakapan langsung disinkronkan ke seluruh Markdown kanonis yang terdampak pada giliran yang sama; diskusi tentatif belum termasuk keputusan.
 
 ## Project-local skills dan batch desain MVP 1

@@ -32,6 +32,8 @@ Urutan baca dasar untuk setiap agent:
 | `DESIGN_PRIORITY_AND_CONTRAST.md` | Kontrak riset jenis aplikasi, hierarchy informasi, urutan baca, semantic color, contrast, dan design validation. |
 | `IOS_ARCHITECTURE.md` | Arsitektur iOS, lapisan, privacy, testing, dan Definition of Done. |
 | `WORKPLAN.md` | Langkah executable fondasi dan fitur kuning. |
+| `JY_201_REPOSITORY_CONTRACT.md` | Desain kontrak, perilaku, error, pencarian, concurrency, dan strategi test JY-201. |
+| `JY_201_IMPLEMENTATION_PLAN.md` | Urutan implementasi test-first JY-201 yang dikerjakan pengguna di Xcode. |
 | `YELLOW_UI_SPEC.md` | Specification ukuran, typography, spacing, pin/layout, warna, dan mapping implementasi untuk UI kuning yang sudah direview di Sketch. |
 | `FEATURE_ROADMAP.md` | Workplan lintas warna, dependency, gate, dan release sequence. |
 | `STATUS_CHECKLIST.md` | Satu sumber status, evidence build/test/QA, dan completion gates. |

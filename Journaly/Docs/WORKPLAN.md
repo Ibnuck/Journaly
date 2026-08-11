@@ -16,6 +16,14 @@ Seluruh fase pada dokumen ini adalah silabus teknis. Agent wajib mengubah setiap
 
 Jika Codex menemukan keputusan produk terbuka yang mengubah UX atau data model, Codex harus berhenti pada bagian tersebut dan meminta keputusan pengguna. Codex tetap boleh menyelesaikan bagian lain yang tidak bergantung pada keputusan itu.
 
+## Checkpoint Git antar-ID
+
+- Setelah **seluruh ID implementasi aktif** memenuhi acceptance criteria dan bukti verifikasi relevan tersedia, lakukan `review changes → stage → commit → push → pull request ke dev` sebelum memulai ID berikutnya.
+- Desain/specification yang disetujui, dokumentasi antara, atau implementasi parsial belum menyelesaikan ID dan tidak memicu pull request. Commit antara tetap boleh dilakukan pada branch aktif.
+- Gunakan Source Control Xcode sebagai jalur utama. Semua perubahan satu scope boleh dipilih/stage sekaligus setelah daftar file dan diff diperiksa.
+- Setelah pull request ID selesai diterima ke `dev`, perbarui local `dev`, lalu buat branch `feature/<id>-<scope>` berikutnya dari `dev`.
+- Jangan meminta pengguna mengulangi tindakan Git atau verifikasi yang sudah dikonfirmasi selesai. Bila workspace lokal tampak berbeda, diagnosis sebagai masalah state/sinkronisasi tanpa menghapus fakta yang diberikan pengguna.
+
 ## Jalur pembelajaran pendukung
 
 Jalur berikut berjalan berdampingan dengan ID implementasi dan tidak mengubah status fitur menjadi selesai. Detail materinya berada pada `LEARNING_WORKFLOW.md` bagian “Kurikulum pembelajaran end-to-end”.
@@ -174,18 +182,26 @@ Tujuan: memisahkan feature dari detail SwiftData.
 
 Operasi minimum:
 
-- Mengambil seluruh entry dengan urutan terbaru.
-- Mengambil entry berdasarkan ID.
-- Menyimpan entry baru.
-- Memperbarui entry.
-- Menghapus entry.
-- Mencari entry berdasarkan text query dan filter tanggal/mood.
+- Gunakan kontrak `async throws`; keputusan ini tidak berarti operasi otomatis berjalan di background.
+- Mengambil seluruh entry menurut `createdAt` terbaru dengan ID sebagai tie-breaker stabil.
+- Mengambil entry berdasarkan ID sebagai optional; hasil tidak ditemukan menghasilkan `nil`.
+- Membuat entry baru; ID duplikat ditolak dengan `duplicateEntry` dan tidak menimpa data lama.
+- Memperbarui entry; ID yang tidak tersedia ditolak dengan `notFound`.
+- Menghapus berdasarkan `UUID`; ID yang tidak tersedia ditolak dengan `notFound`.
+- Mencari entry berdasarkan `JournalSearchCriteria` yang membawa text query opsional, rentang waktu setengah terbuka, dan paling banyak satu `Emotion` opsional.
+- Gabungkan seluruh filter aktif dengan AND. Criteria kosong sama dengan mengambil seluruh entry.
+- Representasikan kegagalan secara eksplisit melalui `JournalRepositoryError`: `duplicateEntry`, `notFound`, `readFailed`, `createFailed`, `updateFailed`, dan `deleteFailed`.
+- Tambahkan fake berbasis memory pada test target; jangan memasukkan SwiftData atau tipe SwiftUI pada JY-201.
 
 Acceptance criteria:
 
 - Contract memakai tipe domain.
 - Error persistence direpresentasikan secara eksplisit.
 - Tidak ada tipe SwiftUI di repository.
+- `JournalEntry`, `EntryKind`, `Emotion`, `TimedSession`, search criteria, error, dan nilai lain yang melintasi concurrency boundary memenuhi kebutuhan `Sendable` Swift 6.
+- Fake diuji untuk empty state, create/fetch order, duplicate ID, find optional, update/delete success dan `notFound`, serta kombinasi text/date/emotion search.
+- Text matching pada fake tidak peka kapital atau diakritik dan tidak mengubah teks asli.
+- Rincian desain yang disetujui berada pada `JY_201_REPOSITORY_CONTRACT.md`.
 
 ### JY-202 — Implementasikan SwiftData store
 

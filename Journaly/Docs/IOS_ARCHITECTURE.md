@@ -268,8 +268,16 @@ Aturan kualitas:
 ### Repository
 
 - Mendefinisikan operasi yang dibutuhkan produk, bukan membocorkan detail database.
-- Contoh operasi: list entries, search entries, find entry, save entry, dan delete entry.
+- Kontrak `JournalRepository` memakai `async throws` agar feature dapat menunggu operasi persistence tanpa mengetahui isolation atau implementasi penyimpanannya. `async` tidak berarti operasi otomatis berjalan di background.
+- Operasi JY-201 adalah mengambil seluruh entry, mencari berdasarkan ID, membuat, memperbarui, menghapus berdasarkan ID, serta mencari memakai `JournalSearchCriteria`.
+- `find(id:)` mengembalikan optional; ID yang tidak ditemukan adalah hasil baca normal berupa `nil`. Sebaliknya, update/delete terhadap ID yang tidak tersedia melempar `notFound`, sedangkan create dengan ID yang sudah tersedia melempar `duplicateEntry` agar data lama tidak ditimpa diam-diam.
+- Create dan update menerima domain `JournalEntry`; delete hanya menerima `UUID` karena data lain tidak diperlukan untuk menghapus target.
+- Semua daftar dan hasil pencarian diurutkan menurut `createdAt` terbaru. Edit tidak memindahkan entry lama ke posisi teratas; ID menjadi tie-breaker stabil ketika timestamp sama.
+- `JournalSearchCriteria` membawa text query opsional, rentang waktu setengah terbuka `awal termasuk ..< akhir`, dan maksimal satu `Emotion` opsional. Filter aktif digabungkan dengan AND; criteria kosong sama dengan daftar normal.
+- Error persistence direpresentasikan sebagai `JournalRepositoryError`: `duplicateEntry`, `notFound`, `readFailed`, `createFailed`, `updateFailed`, dan `deleteFailed`. Error konkret SwiftData tidak bocor melalui kontrak.
+- Domain value yang melintasi boundary concurrency harus memenuhi `Sendable`; ini adalah pemeriksaan keamanan concurrency dan bukan pengiriman data melalui jaringan.
 - Protocol dibuat pada boundary yang benar-benar perlu diganti atau diuji, bukan untuk setiap tipe.
+- Desain lengkap dan strategi fake/test JY-201 berada pada `JY_201_REPOSITORY_CONTRACT.md`.
 
 ### SwiftData implementation
 
@@ -326,7 +334,7 @@ Mulai dengan schema version pertama walaupun model masih sederhana. Setiap perub
 - Text search mencocokkan body dan optional title. Normalisasi bersifat locale-aware, case-insensitive, dan diacritic-insensitive tanpa mengubah teks asli.
 - Filter tanggal membandingkan timestamp, bukan string tanggal yang sudah dilokalkan. Versi pertama memakai paling banyak satu filter emotion aktif dengan raw identifier stabil, bukan localized display label.
 - Kombinasi dasar menggunakan logika jelas: text query **dan** filter tanggal **dan** filter mood aktif. Jangan membuat query-builder atau ekspresi AND/OR bebas pada scope kuning.
-- Empty query tanpa filter mengembalikan daftar normal. Sort hasil selalu terbaru lebih dulu dengan stable tie-breaker.
+- Empty query tanpa filter mengembalikan daftar normal. Sort hasil memakai `createdAt` terbaru lebih dulu dan ID sebagai stable tie-breaker; `updatedAt` tidak mengubah posisi kronologis entry.
 - Riwayat hanya mencatat query non-empty yang benar-benar dikirim, bukan setiap keystroke. Storage kecil khusus history boleh dibuat saat JY-303 memerlukannya; jangan memasukkan history ke model `JournalEntry`.
 - History disimpan lokal, dibatasi sesuai keputusan produk, dapat dihapus satu per satu/seluruhnya, dan dilindungi app lock seperti metadata jurnal lain.
 - Jangan log query, filter, result count yang dapat mengungkap kebiasaan sensitif, atau snippet hasil.
