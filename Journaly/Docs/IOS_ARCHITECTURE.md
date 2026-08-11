@@ -161,7 +161,7 @@ Papan `Unified/` adalah arah visual kanonis setelah harmonisasi, tetapi tetap bu
 - Hasil Search membuka Journal Detail yang sama dengan item dari Journal List.
 - Tombol ellipsis tidak digunakan pada Journal List fase kuning agar makna navigasi tidak ambigu.
 - Tombol ellipsis hanya boleh digunakan di Journal Detail untuk action milik satu entry, yaitu Edit dan Delete; tindakan destructive tetap meminta konfirmasi.
-- Editor Standard tidak mewajibkan judul, jumlah kata, atau mood. One Line memberi batas yang tenang. Memilih Five Minute langsung memulai timer; deadline memicu save otomatis dan editor menutup hanya setelah save berhasil. Save failure mempertahankan seluruh tulisan dan menawarkan retry.
+- Editor Standard tidak mewajibkan judul, jumlah kata, atau mood. One Line membatasi body maksimal 250 karakter dan menampilkan penghitung `jumlah/250` tanpa memotong kelebihan input diam-diam. Memilih Five Minute langsung memulai timer; pengguna boleh menyimpan/menyelesaikan lebih awal, sedangkan deadline memicu save otomatis bila sesi masih berjalan. Editor menutup hanya setelah save berhasil. Save failure mempertahankan seluruh tulisan dan menawarkan retry.
 - Kegagalan save harus mempertahankan seluruh tulisan di editor, menyatakan bahwa save belum berhasil, dan menawarkan retry. Keluar dari dirty editor memerlukan konfirmasi discard.
 
 ### Kebijakan asset dan resource
@@ -298,9 +298,13 @@ timedSession: TimedSession?
 - `oneLine`
 - `timedFiveMinutes`
 
-`TimedSession` menyimpan waktu mulai dan, bila sesi berakhir, waktu selesai/durasi. Sisa waktu harus dihitung dari waktu absolut, bukan mengandalkan jumlah tick timer, sehingga tetap benar setelah background atau suspend. Metadata sesi berakhir tidak menghasilkan completed screen. Feature model memicu save ketika deadline tercapai dan hanya menutup editor setelah repository mengonfirmasi save berhasil; kegagalan mempertahankan isi dan menyediakan retry.
+`TimedSession` menyimpan waktu mulai dan, bila sesi berakhir, waktu selesai/durasi. `endedAt` boleh lebih awal daripada deadline ketika pengguna memilih Simpan/Selesai, tetapi tidak boleh lebih awal daripada `startedAt`. Sisa waktu harus dihitung dari waktu absolut, bukan mengandalkan jumlah tick timer, sehingga tetap benar setelah background atau suspend. Metadata sesi berakhir tidak menghasilkan completed screen. Feature model memakai alur save yang sama untuk penyelesaian awal maupun deadline dan hanya menutup editor setelah repository mengonfirmasi save berhasil; kegagalan mempertahankan isi dan menyediakan retry.
 
 Title bersifat opsional dan terpisah dari body. Daftar menampilkan title ketika tersedia; jika kosong, daftar memakai cuplikan body sebagai identitas isi tanpa mengubah teks asli pengguna.
+
+Untuk `EntryKind.oneLine`, kalimat pengguna adalah body sumber kebenaran dan title selalu `nil`. Jangan menyalin kalimat yang sama ke title atau menyimpan judul sintetis berbasis tanggal; tanggal tetap berasal dari `createdAt`, sedangkan daftar/detail menyajikan body sebagai identitas utama. JY-500 menetapkan maksimum 250 karakter yang dirasakan pengguna, penghitung `jumlah/250`, serta penanganan paste/newline yang tidak memotong atau menghilangkan input secara diam-diam.
+
+`JournalEntry` adalah `nonisolated` value type dengan `UUID` yang diberikan caller agar deterministic pada test. Throwing initializer menjaga invariant dan memakai nested `JournalEntry.ValidationError`: `emptyContent`, `updatedBeforeCreated`, `unexpectedTimedSession`, `missingTimedSession`, `unfinishedTimedSession`, dan `unexpectedTitle`. Minimal title atau body harus non-whitespace; title whitespace-only dinormalisasi menjadi `nil`, sedangkan teks non-empty disimpan tanpa perubahan casing. Standard/one-line wajib memiliki `timedSession == nil`; one-line juga wajib memiliki title `nil`; timed entry wajib memiliki session dengan `endedAt`.
 
 ### Persistence model
 
